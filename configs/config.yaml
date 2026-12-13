@@ -1,0 +1,96 @@
+project_name: "Доля растительности в городских парках"
+paths:
+  raw: data/raw
+  processed: data/processed
+  boundaries: data/boundaries
+  annotations: data/annotations
+  datasets: data/datasets
+  samples: data/samples
+  models: models
+  masks: results/masks
+  figures: results/figures
+  tables: results/tables
+cities:
+  RND: "Ростов-на-Дону"
+  KRD: "Краснодар"
+  VLG: "Волгоград"
+collection:
+  metadata_dir: data/metadata
+  city_locations:
+    RND: {region: "Ростовская область", country: "Россия"}
+    KRD: {region: "Краснодарский край", country: "Россия"}
+    VLG: {region: "Волгоградская область", country: "Россия"}
+  park_tags: {leisure: park}
+  min_area_ha: 3
+  max_area_ha: null
+  include_unnamed: false
+  min_estimated_pixels: 300
+  nominatim_url: https://nominatim.openstreetmap.org
+  overpass_url: https://maps.mail.ru/osm/tools/overpass/api/interpreter
+  stac_url: https://earth-search.aws.element84.com/v1
+  stac_collection: sentinel-2-l2a
+  date_from: "2026-06-01"
+  date_to: "2026-07-31"
+  max_cloud_cover: 10
+  max_park_cloud_cover: 10
+  min_park_usable_cover: 90
+  preferred_resolution: 10
+  search_geometry: polygon
+  buffer_meters: 100
+  timeout_seconds: 45
+  retries: 2
+imagery:
+  satellite: Sentinel-2 L2A
+  bands: [B02, B03, B04, B08]
+  classification_layer: SCL
+  resolution: 10
+  scl_resolution: 20
+  invalid_scl_classes: [0, 1, 2, 3, 7, 8, 9, 10, 11]
+preprocessing:
+  reference_band: B04
+  target_resolution: 10
+  reflectance_dtype: float32
+  all_touched: false
+  # Подтверждено в STAC Item для этих COG. Нужно для ранее собранных метаданных без флага.
+  verified_offset_cog_roots:
+    S2B_37TEN_20260718_0_L2A: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/T/EN/2026/7/S2B_37TEN_20260718_0_L2A
+  resampling:
+    spectral: bilinear
+    categorical: nearest
+  cloud_mask:
+    excluded_classes: [0, 1, 2, 3, 8, 9, 10, 11]
+    exclude_unclassified: true
+    dilation_pixels: 0
+  ndvi:
+    epsilon: 0.000001
+  quality:
+    good_threshold: 90
+    warning_threshold: 70
+  output:
+    compression: DEFLATE
+    save_individual_bands: true
+    save_previews: true
+    prepare_annotations: true
+synthetic:
+  random_seed: 42
+  width: 256
+  height: 256
+  resolution: 10
+ndvi_threshold: 0.3
+random_state: 42
+random_forest:
+  n_estimators: 200
+  max_depth: null
+  min_samples_leaf: 1
+  class_weight: balanced
+split:
+  train_size: 0.70
+  validation_size: 0.15
+  test_size: 0.15
+classes:
+  non_vegetation: 0
+  vegetation: 1
+  no_data: 255
+logging:
+  level: INFO
+  format: "%(asctime)s %(levelname)s %(name)s — %(message)s"

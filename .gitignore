@@ -1,0 +1,71 @@
+# Окружения и локальные интерпретаторы
+.venv/
+venv/
+env/
+.python/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Кэши, временные файлы и отчёты
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage*
+htmlcov/
+*.log
+*.tmp
+*.swp
+*~
+
+# ОС и локальные настройки редакторов
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+.streamlit/secrets.toml
+
+# Секреты
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Снимки, рабочие данные, модели и результаты
+*.tif
+*.tiff
+*.jp2
+*.SAFE/
+*.SAFE.zip
+*.joblib
+*.pkl
+/data/raw/**
+/data/processed/**
+/data/boundaries/**
+/data/metadata/**
+/data/annotations/**
+/data/datasets/**
+/models/**
+/results/masks/**
+/results/figures/**
+/results/tables/**
+
+# Минимальные тестовые данные и маркеры пустых каталогов
+!/data/samples/**/
+!/data/samples/**/*.tif
+!/data/samples/**/*.tiff
+/data/samples/synthetic/
+!/tests/fixtures/**/
+!/tests/fixtures/**/*.tif
+!/tests/fixtures/**/*.tiff
+!/data/*/.gitkeep
+!/models/.gitkeep
+!/results/*/.gitkeep
+!/results/figures/preprocessing/
+/results/figures/preprocessing/*
+!/results/figures/preprocessing/demo_pipeline.png
