@@ -60,6 +60,8 @@ Desktop.ini
 !/data/samples/**/*.tif
 !/data/samples/**/*.tiff
 /data/samples/synthetic/
+/data/samples/analytics/
+/data/samples/.analytics-*/
 !/tests/fixtures/**/
 !/tests/fixtures/**/*.tif
 !/tests/fixtures/**/*.tiff
