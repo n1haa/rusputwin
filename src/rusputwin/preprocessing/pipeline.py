@@ -245,7 +245,13 @@ def _input_hashes(scene: SceneInput, metadata: dict[str, Any]) -> dict[str, str]
 
 
 def _relative(path: Path, root: Path) -> str:
-    return Path(os.path.relpath(path.absolute(), root)).as_posix()
+    absolute_path = path.absolute()
+    try:
+        relative_path = os.path.relpath(absolute_path, root)
+    except ValueError:
+        # Windows cannot construct a relative path across drives.
+        return absolute_path.as_posix()
+    return Path(relative_path).as_posix()
 
 
 def _safe_child(root: Path, *parts: str) -> Path:
