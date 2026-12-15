@@ -1,0 +1,32 @@
+{
+  "park_id": "ros_ostrovsky",
+  "scene_id": "S2A_MSIL2A_20260824T082021_N0512_R121_T37TEN_20260824T134110",
+  "date": "2026-08-24",
+  "reviewer": "assistant_visual_review",
+  "reviewed_at": "2026-12-15T11:27:12.135908+00:00",
+  "status": "accepted",
+  "scene_cloud_limit_percent": 10,
+  "scene_cloud_percent": 0.000189,
+  "threshold_relaxed": false,
+  "review_scope": "downloaded_local_scene_only; not a new catalogue search",
+  "method": "Enlarged native True Color (TCI) with 200 m context and fixed-scale B04/B03/B02 BOA view",
+  "visible_clouds_over_park": false,
+  "visible_haze_over_park": false,
+  "visible_cloud_shadows_over_park": false,
+  "limitations": "Visual assessment at native 10 m; subtle atmospheric effects cannot be ruled out",
+  "review_image": "results/figures/scene_review/ros_ostrovsky/ros_ostrovsky_true_color_review.png",
+  "review_image_sha256": "ea773ca52433aff8980ac4ef9adc932f00305499fafbf7fb408a5b502e1f15e7",
+  "source_tci_sha256": "8edbd47a727b93b8f1da97db467120a7e179bbc8b154c8627efb7c113fcc8f2a",
+  "source_tile_metadata_sha256": "21c5e8484700b30118006bc35a47e59372172b76400ac5945720d4b50837a580",
+  "boundary_sha256": "e29daa331f3465ba82fcc924a8c7346f4d8820f371af1e797a7ac728d3d95704",
+  "screening_report": "results/tables/ros_ostrovsky_cloud_screening.json",
+  "excluded_dates": [
+    {
+      "date": "2026-08-27",
+      "scene_id": "S2B_MSIL2A_20260827T081559_N0512_R121_T37TEN_20260827T122142",
+      "reason": "scene cloud 95.621443%; local park SCL cloud 100%",
+      "evidence": "previous local inspection in this session before the scene was replaced",
+      "rechecked_in_this_run": false
+    }
+  ]
+}

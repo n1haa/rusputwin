@@ -1,0 +1,128 @@
+{
+  "park_id": "kr_sun",
+  "scene_id": "S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110",
+  "source_rgb_sha256": "a4f155e98a2774cf66f9e5884befeb8f8f7b2d9c3b2ba97502bbd5cdfc0d2ba2",
+  "reference_image": "results/figures/annotation/kr_sun/kr_sun_rgb_grid.png",
+  "annotator": "assistant_visual_rgb",
+  "human_verified": false,
+  "window_convention": "[row_start, row_stop, col_start, col_stop]; zero-based; stop exclusive",
+  "selections": [
+    {
+      "label": 1,
+      "window": [
+        25,
+        29,
+        20,
+        24
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        29,
+        32,
+        22,
+        26
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        41,
+        45,
+        59,
+        62
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        54,
+        60,
+        60,
+        63
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        84,
+        90,
+        54,
+        58
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        89,
+        94,
+        46,
+        49
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        76,
+        80,
+        56,
+        60
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        17,
+        20,
+        10,
+        16
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        21,
+        23,
+        36,
+        41
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        23,
+        24,
+        30,
+        33
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        30,
+        32,
+        54,
+        57
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        55,
+        58,
+        40,
+        43
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        44,
+        46,
+        39,
+        41
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "park_id": "ros_revolution",
+  "scene_id": "S2A_MSIL2A_20260824T082021_N0512_R121_T37TEN_20260824T134110",
+  "source_rgb_sha256": "3505905319f6cf1d12346830cd3d603d2132457ee13e81822ee69bc2099b5d3c",
+  "reference_image": "results/figures/annotation/ros_revolution/ros_revolution_rgb_grid.png",
+  "annotator": "assistant_visual_rgb",
+  "human_verified": false,
+  "window_convention": "[row_start, row_stop, col_start, col_stop]; zero-based; stop exclusive",
+  "selections": [
+    {
+      "label": 1,
+      "window": [
+        14,
+        18,
+        16,
+        19
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        17,
+        21,
+        39,
+        43
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        19,
+        24,
+        43,
+        47
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        29,
+        33,
+        45,
+        49
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        9,
+        12,
+        41,
+        45
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        35,
+        39,
+        46,
+        49
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        11,
+        16,
+        32,
+        35
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        27,
+        30,
+        11,
+        13
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        30,
+        32,
+        25,
+        27
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        39,
+        41,
+        13,
+        16
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        46,
+        48,
+        29,
+        32
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        26,
+        30,
+        54,
+        56
+      ]
+    }
+  ]
+}

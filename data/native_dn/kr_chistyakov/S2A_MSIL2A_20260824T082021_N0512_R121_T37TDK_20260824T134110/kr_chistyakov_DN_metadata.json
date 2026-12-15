@@ -1,0 +1,58 @@
+{
+  "park_id": "kr_chistyakov",
+  "scene_id": "S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110",
+  "date": "2026-08-24",
+  "tile_id": "37TDK",
+  "product_start_time": "2026-08-24T08:20:21.024Z",
+  "tile_sensing_time": "2026-08-24T08:27:57.360422Z",
+  "representation": "original_L2A_DN",
+  "resolution_m": 10,
+  "calibration_applied": false,
+  "resampling": "none",
+  "brightness_stretch": false,
+  "color_palette": false,
+  "crop": "rectangular pixel-aligned window; outside-park values preserved",
+  "mask_applied": false,
+  "bands": {
+    "B04": {
+      "source": "data/raw/kr/GRANULE/L2A_T37TDK_A058348_20260824T082028/IMG_DATA/R10m/T37TDK_20260824T082021_B04_10m.jp2",
+      "source_sha256": "9ece0a994a0778eea6510ec3e61a59bff64bd247015a3e0c74ab10ca765f9ecd",
+      "output": "data/native_dn/kr_chistyakov/S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110/kr_chistyakov_B04_10m_DN.tif",
+      "output_sha256": "39eb5cb8416844ca9c5879a7e0846ee5b1efce89159820bd2171526be6ff31ce",
+      "dtype": "uint16",
+      "source_nodata": null,
+      "min_dn": 1208,
+      "max_dn": 3158,
+      "exact_pixel_equality": true
+    },
+    "B08": {
+      "source": "data/raw/kr/GRANULE/L2A_T37TDK_A058348_20260824T082028/IMG_DATA/R10m/T37TDK_20260824T082021_B08_10m.jp2",
+      "source_sha256": "30d1ad77ec6b601f2d9c5ebf08cbb985ba5c3f9adc709cfab8a2bf443fe9b28a",
+      "output": "data/native_dn/kr_chistyakov/S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110/kr_chistyakov_B08_10m_DN.tif",
+      "output_sha256": "7e4b59b274c13148b316b1bed32925760690508a883823da9bbe23af9a9b1280",
+      "dtype": "uint16",
+      "source_nodata": null,
+      "min_dn": 1904,
+      "max_dn": 5380,
+      "exact_pixel_equality": true
+    }
+  },
+  "product_metadata_sha256": "5f9777757a444489fb606757c620d767f8c2ead895db37429d5a9e7ddae703d7",
+  "tile_metadata_sha256": "edf2aec0640b3dbc8555a4ae6ed60cdded9de23e95dbbea84e8219522e94bf07",
+  "boundary_sha256": "6874d1991741481d47dcfcac6ae8d4435affa269b8bf14d8b09bf731083dc17e",
+  "source_window": {
+    "col_off": 9920,
+    "row_off": 1044,
+    "width": 67,
+    "height": 48
+  },
+  "crs": "EPSG:32637",
+  "transform": [
+    10.0,
+    0.0,
+    499160.0,
+    0.0,
+    -10.0,
+    4989600.0
+  ]
+}

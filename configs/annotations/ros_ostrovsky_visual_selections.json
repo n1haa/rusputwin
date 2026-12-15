@@ -1,0 +1,128 @@
+{
+  "park_id": "ros_ostrovsky",
+  "scene_id": "S2A_MSIL2A_20260824T082021_N0512_R121_T37TEN_20260824T134110",
+  "source_rgb_sha256": "831d6e99e53f5a90968c866e4c77c206698dc033d14c2bf96ebd72b76a350d38",
+  "reference_image": "results/figures/annotation/ros_ostrovsky/ros_ostrovsky_rgb_grid.png",
+  "annotator": "assistant_visual_rgb",
+  "human_verified": false,
+  "window_convention": "[row_start, row_stop, col_start, col_stop]; zero-based; stop exclusive",
+  "selections": [
+    {
+      "label": 1,
+      "window": [
+        73,
+        78,
+        26,
+        31
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        78,
+        83,
+        17,
+        22
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        97,
+        102,
+        24,
+        28
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        30,
+        34,
+        76,
+        80
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        43,
+        47,
+        65,
+        69
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        69,
+        73,
+        44,
+        48
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        70,
+        74,
+        84,
+        88
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        51,
+        56,
+        49,
+        53
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        63,
+        67,
+        44,
+        48
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        43,
+        46,
+        55,
+        57
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        79,
+        86,
+        63,
+        65
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        89,
+        92,
+        45,
+        48
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        57,
+        59,
+        61,
+        64
+      ]
+    }
+  ]
+}
