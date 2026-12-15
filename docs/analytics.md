@@ -20,7 +20,7 @@ python scripts/run_analytics.py
 | --- | --- |
 | `data/parks.csv` | UTF-8, поля `id,city,name`. Одна строка на парк, `id` совпадает с именами каталогов. |
 | `data/scenes.csv` | UTF-8, обязательные для аналитики поля `park_id,scene_id,date`. `date` — дата съёмки в формате `YYYY-MM-DD`. Для мозаики допустимы несколько сцен одной даты на парк с разными `scene_id`. |
-| `data/processed/<id>/park.tif` | Контур с кодами `0` и `1`. |
+| `data/processed/<id>/park.tif` или `data/processed/<id>/<scene_id>/park_mask.tif` | Контур с кодами `0` и `1`. Для второй схемы используется сцена из реестра. |
 | `results/<id>/mask.tif` | Пороговая маска с кодами `0`, `1`, `255` (NoData) и тегом GeoTIFF `threshold`. |
 | `results/<id>/ndvi.tif` | NDVI для той же съёмки на общей с масками метрической сетке. |
 
@@ -32,23 +32,6 @@ python scripts/run_analytics.py
 
 Каждый элемент массива содержит `id`, `city`, `name`, `date`, `threshold`, `area_ha`, `green_ha`, `other_ha`, `missing_ha`, `green_pct`, `mean_ndvi`, `coverage_pct`. Площади выражены в гектарах, доли — в процентах. Доля зелени рассчитана по пригодным пикселям, покрытие — по всему контуру. `green_ha`, `other_ha`, `green_pct` и `mean_ndvi` равны `null` при нулевом покрытии. Показывайте для `null` «Нет данных» и сохраняйте числовой ноль. Форматируйте числа при отображении, например через `Intl.NumberFormat('ru-RU')`.
 
-## Подключение к `scripts/process.py` после этапа 3
+## Экспорт из этапа NDVI
 
-1. После записи маски каждого парка запишите в её GeoTIFF тег `threshold` со значением `str(threshold)` из того же вызова классификации. Используйте значение после разбора `--threshold`. При записи через Rasterio это `destination.update_tags(threshold=str(threshold))`. Для одной выгрузки используйте один порог для всех парков.
-2. После успешной подготовки растров всех парков вызовите пакетный расчёт и экспорт из общего скрипта. Дождитесь публикации всех растров перед вызовом.
-
-```python
-from rusputwin.analytics.export import export_parks_json
-from rusputwin.analytics.statistics import summarize_parks
-
-results = summarize_parks(project_root, expected_count=6)
-export_parks_json(
-    results,
-    project_root / "data/parks.csv",
-    project_root / "frontend/data/parks.json",
-)
-```
-
-`project_root` — `Path` к корню рабочей копии. Пусть ошибка расчёта или экспорта завершает общий скрипт с ненулевым кодом.
-
-Для реальной выгрузки от команды нужны утверждённые шесть парков и соответствие их ID каталогам, реестр выбранных дат, контуры после QGIS и результаты этапа 3 на согласованных сетках с фактическим порогом. Для показа картинок frontend отдельно нужны PNG этапа 3.
+`python scripts/process.py` записывает фактический порог в тег `threshold` каждой маски, проверяет статистику всех шести парков и публикует GeoTIFF, PNG и общий JSON. Для повторного расчёта по готовым GeoTIFF используйте `python scripts/run_analytics.py`. [Руководство по NDVI](ndvi.md)

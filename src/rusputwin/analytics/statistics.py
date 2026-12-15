@@ -8,6 +8,9 @@ from pathlib import Path
 import rasterio
 
 from rusputwin.analytics.vegetation import ParkSummary, summarize_park
+from rusputwin.preprocessing.validation import SCENE_ID
+
+PROJECT_PARK_COUNT = 6
 
 
 @dataclass(frozen=True)
@@ -23,7 +26,9 @@ class ParkStatistics:
     threshold: float
 
 
-def _read_catalog(path: Path, fields: tuple[str, ...]) -> list[dict[str, str]]:
+def _read_catalog(
+    path: Path, fields: tuple[str, ...], optional: tuple[str, ...] = ()
+) -> list[dict[str, str]]:
     if not path.is_file():
         raise FileNotFoundError(f"Не найден входной реестр {path}")
     with path.open(encoding="utf-8-sig", newline="") as handle:
@@ -42,7 +47,7 @@ def _read_catalog(path: Path, fields: tuple[str, ...]) -> list[dict[str, str]]:
                 values = {field: row[field].strip() for field in fields}
                 if not all(values.values()):
                     raise ValueError(f"{path}, строка {reader.line_num}: пустые обязательные поля")
-                rows.append(values)
+                rows.append(values | {field: row.get(field, "").strip() for field in optional})
         except csv.Error as exc:
             raise ValueError(f"{path}, строка {reader.line_num}: некорректный CSV ({exc})") from exc
     if not rows:
@@ -63,23 +68,37 @@ def read_parks(path: Path) -> dict[str, Park]:
     return parks
 
 
-def _read_scene_dates(path: Path, parks: dict[str, Park]) -> dict[str, str]:
-    dates: dict[str, str] = {}
+def read_park_scenes(path: Path, parks: dict[str, Park]) -> dict[str, list[dict[str, str]]]:
+    """Прочитать выбранные сцены, включая необязательные поля радиометрии."""
+    catalog: dict[str, list[dict[str, str]]] = {park_id: [] for park_id in parks}
     scenes: set[tuple[str, str]] = set()
-    for row in _read_catalog(path, ("park_id", "scene_id", "date")):
-        park_id, scene_id, date = row["park_id"], row["scene_id"], row["date"]
+    for row in _read_catalog(path, ("park_id", "scene_id"), ("date", "units", "path", "source")):
+        park_id, scene_id = row["park_id"], row["scene_id"]
         if park_id not in parks:
             raise ValueError(f"{path}: парк {park_id!r} отсутствует в parks.csv")
         key = (park_id, scene_id)
         if key in scenes:
             raise ValueError(f"{path}: повторяющаяся пара парк/сцена {key}")
         scenes.add(key)
-        if dates.setdefault(park_id, date) != date:
-            raise ValueError(f"{path}: для парка {park_id!r} указаны разные даты съёмки")
-    missing = parks.keys() - dates.keys()
-    if missing:
-        raise ValueError(f"{path}: отсутствуют сцены для парков {', '.join(sorted(missing))}")
-    return dates
+        catalog[park_id].append(row)
+    return catalog
+
+
+def park_boundary_path(root: Path, park_id: str, scenes: list[dict[str, str]]) -> Path:
+    """Найти контур плоского экспорта QGIS или каталога выбранной сцены."""
+    folder = root / "data/processed" / park_id
+    boundary = folder / "park.tif"
+    if not boundary.exists() and len(scenes) == 1:
+        scene_id = scenes[0]["scene_id"]
+        if SCENE_ID.fullmatch(scene_id) and (folder / scene_id).is_dir():
+            return folder / scene_id / "park_mask.tif"
+    return boundary
+
+
+def is_synthetic(tags: dict[str, str]) -> bool:
+    """Распознать отметку тестового набора в тегах GeoTIFF."""
+    tags = {key.lower(): value.strip().lower() for key, value in tags.items()}
+    return tags.get("synthetic") in {"true", "yes", "1"} or tags.get("source") == "synthetic"
 
 
 def _read_threshold(
@@ -89,8 +108,7 @@ def _read_threshold(
     for path in (park_path, mask_path, ndvi_path):
         with rasterio.open(path) as source:
             tags = source.tags()
-        synthetic = tags.get("synthetic", "").strip().lower() in {"true", "yes", "1"}
-        if synthetic != (demo_threshold is not None):
+        if is_synthetic(tags) != (demo_threshold is not None):
             raise ValueError(f"{path}: признак синтетических данных не соответствует режиму")
         if path == mask_path:
             mask_tags = tags
@@ -108,7 +126,11 @@ def _read_threshold(
 
 
 def summarize_parks(
-    root: Path, *, demo_threshold: float | None = None, expected_count: int | None = None
+    root: Path,
+    *,
+    demo_threshold: float | None = None,
+    expected_count: int | None = None,
+    results_dir: Path | None = None,
 ) -> list[ParkStatistics]:
     """Посчитать все парки из data/parks.csv в порядке реестра.
 
@@ -121,13 +143,22 @@ def summarize_parks(
         raise ValueError(
             f"В data/parks.csv ожидается {expected_count} парков, найдено {len(parks)}"
         )
-    dates = _read_scene_dates(root / "data/scenes.csv", parks)
+    catalog = root / "data/scenes.csv"
+    scenes = read_park_scenes(catalog, parks)
+    dates = {}
+    for park_id, rows in scenes.items():
+        if not rows or any(not row["date"] for row in rows):
+            raise ValueError(f"{catalog}: у парка {park_id!r} отсутствует дата съёмки")
+        if len({row["date"] for row in rows}) != 1:
+            raise ValueError(f"{catalog}: для парка {park_id!r} указаны разные даты съёмки")
+        dates[park_id] = rows[0]["date"]
 
+    results_dir = root / "results" if results_dir is None else results_dir
     rasters = {
         park_id: (
-            root / "data/processed" / park_id / "park.tif",
-            root / "results" / park_id / "mask.tif",
-            root / "results" / park_id / "ndvi.tif",
+            park_boundary_path(root, park_id, scenes[park_id]),
+            results_dir / park_id / "mask.tif",
+            results_dir / park_id / "ndvi.tif",
         )
         for park_id in parks
     }

@@ -4,11 +4,12 @@ import argparse
 import json
 from pathlib import Path
 
+from filelock import FileLock
+
 from rusputwin.analytics.export import export_parks_json, validate_parks_json
-from rusputwin.analytics.statistics import summarize_parks
+from rusputwin.analytics.statistics import PROJECT_PARK_COUNT, summarize_parks
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECT_PARK_COUNT = 6
 
 
 def _format(value: float | None, precision: int = 2) -> str:
@@ -72,14 +73,15 @@ def main() -> None:
             if not input_root.exists():
                 generate_samples(input_root)
             threshold = float(str(THRESHOLD))
-        results = summarize_parks(
-            input_root, demo_threshold=threshold, expected_count=PROJECT_PARK_COUNT
-        )
         parks_csv = input_root / "data/parks.csv"
-        export_parks_json(results, parks_csv, output)
-        with output.open(encoding="utf-8") as handle:
-            rows = json.load(handle)
-        validate_parks_json(rows, parks_csv)
+        with FileLock(input_root / "results/tables/.ndvi.lock"):
+            results = summarize_parks(
+                input_root, demo_threshold=threshold, expected_count=PROJECT_PARK_COUNT
+            )
+            export_parks_json(results, parks_csv, output)
+            with output.open(encoding="utf-8") as handle:
+                rows = json.load(handle)
+            validate_parks_json(rows, parks_csv)
     except (OSError, ValueError) as exc:
         mode = "тестовый" if args.demo else "реальный"
         parser.exit(1, f"Ошибка аналитики ({mode} режим): {exc}\n")

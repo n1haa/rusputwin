@@ -10,6 +10,9 @@ from rusputwin.preprocessing.loader import load_image
 from rusputwin.preprocessing.raster_io import save_processed_image
 from rusputwin.utils.config import NdviConfig
 
+NDVI_NODATA = -9999
+MASK_NODATA = 255
+
 
 @overload
 def calculate_ndvi(
@@ -89,4 +92,24 @@ def classify_ndvi(ndvi_path: Path, output_path: Path, *, threshold: float) -> Pa
     threshold — граница, выше которой пиксель относят к растительности.
     ValueError возможен при неверном пороге или растре, OSError — при сбое ввода-вывода.
     """
-    raise NotImplementedError("Классификация по порогу NDVI ещё не реализована.")
+    ndvi = load_image(ndvi_path)
+    mask = classify_ndvi_values(ndvi.data, threshold)
+    return save_processed_image(
+        output_path,
+        mask,
+        ndvi.grid,
+        ("vegetation",),
+        nodata=MASK_NODATA,
+        tags=ndvi.tags | {"threshold": str(threshold)},
+    )
+
+
+def classify_ndvi_values(ndvi: ArrayLike, threshold: float) -> NDArray[np.uint8]:
+    """Классифицировать индекс в точности выходного GeoTIFF float32."""
+    if not 0 <= threshold <= 1:
+        raise ValueError("Порог NDVI должен быть числом от 0 до 1")
+    values = np.asarray(ndvi)
+    valid = np.isfinite(values) & (values >= -1) & (values <= 1)
+    mask = np.full(values.shape, MASK_NODATA, dtype=np.uint8)
+    mask[valid] = values[valid].astype(np.float32) > np.float32(threshold)
+    return mask

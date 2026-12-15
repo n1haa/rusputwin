@@ -13,12 +13,11 @@ from rasterio.errors import RasterioError
 from rasterio.transform import Affine
 
 from rusputwin.data.storage import write_rows
+from rusputwin.features.ndvi import MASK_NODATA, NDVI_NODATA
 from rusputwin.preprocessing.loader import Grid
 
 logger = logging.getLogger(__name__)
 
-NDVI_NODATA = -9999
-MASK_NODATA = 255
 M2_PER_HECTARE = 10_000
 
 

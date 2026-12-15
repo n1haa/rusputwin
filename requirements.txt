@@ -8,6 +8,7 @@ pyproj>=3.6,<4
 scikit-learn>=1.6,<2
 joblib>=1.4,<2
 matplotlib>=3.9,<4
+Pillow>=10.1,<14
 seaborn>=0.13.2,<0.14
 plotly>=6,<7
 folium>=0.19,<1
