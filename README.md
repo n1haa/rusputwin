@@ -128,6 +128,18 @@ python scripts/process.py --threshold 0.3
 
 Команды запуска расчёта и контракт JSON для сайта описаны в [руководстве по аналитике](docs/analytics.md).
 
+## Сайт
+
+Из корня репозитория запустите статический сервер.
+
+```sh
+python3 -m http.server 8000 --directory frontend
+```
+
+[Открыть демо](http://localhost:8000/?demo=1#parks) со статистикой шести парков. Демо читает `frontend/data/parks.demo.json`, который уже есть в Git. Чтобы пересчитать его, запустите `python scripts/run_analytics.py --demo`.
+
+[Открыть сайт с реальными данными](http://localhost:8000/) после подготовки `frontend/data/parks.json` и снимков `frontend/images/<id>/{rgb,ndvi,mask}.png`. Команда `python scripts/process.py` выгружает их в эти же каталоги.
+
 ## Командная разработка
 
 Рабочая ветка команды — `develop`, стабильная — `main`. Создавайте ветки `feature/*`, `fix/*` или `docs/*` от свежей `develop` и открывайте Pull Request обратно в `develop`. Для коммитов используйте Conventional Commits, например `feat: add NDVI calculation`. Тяжёлые данные, модели, результаты и локальные ключи хранятся вне истории Git.

@@ -12,7 +12,7 @@ import rasterio
 from rasterio.transform import Affine
 
 from rusputwin.analytics.export import export_parks_json, validate_parks_json
-from rusputwin.analytics.statistics import summarize_parks
+from rusputwin.analytics.statistics import read_park_scenes, read_parks, summarize_parks
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 
@@ -83,6 +83,21 @@ def park_root(tmp_path):
             if path.name == "mask.tif":
                 target.update_tags(threshold="0.4")
     return tmp_path
+
+
+def test_project_catalog_uses_selected_scene_and_source_path(park_root):
+    catalog = park_root / "data/scenes.csv"
+    catalog.write_text(
+        "park_id,scene_id,date,status,units,data_path\n"
+        "a,excluded_scene,2026-07-14,excluded,unknown,\n"
+        "a,chosen_scene,2026-07-15,selected,DN,data/raw/chosen_scene\n",
+        encoding="utf-8",
+    )
+    parks = read_parks(park_root / "data/parks.csv")
+    (scene,) = read_park_scenes(catalog, parks)["a"]
+    assert scene["scene_id"] == "chosen_scene"
+    assert scene["path"] == "data/raw/chosen_scene"
+    assert summarize_parks(park_root)[0].summary.date == "2026-07-15"
 
 
 def test_zero_coverage_and_rejected_partial_export(park_root):

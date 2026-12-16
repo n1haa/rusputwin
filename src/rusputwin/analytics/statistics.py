@@ -72,7 +72,12 @@ def read_park_scenes(path: Path, parks: dict[str, Park]) -> dict[str, list[dict[
     """Прочитать выбранные сцены, включая необязательные поля радиометрии."""
     catalog: dict[str, list[dict[str, str]]] = {park_id: [] for park_id in parks}
     scenes: set[tuple[str, str]] = set()
-    for row in _read_catalog(path, ("park_id", "scene_id"), ("date", "units", "path", "source")):
+    optional_fields = ("date", "units", "path", "source", "status", "data_path")
+    for row in _read_catalog(path, ("park_id", "scene_id"), optional_fields):
+        if row.pop("status").lower() not in ("", "selected"):
+            continue
+        data_path = row.pop("data_path")
+        row["path"] = row["path"] or data_path
         park_id, scene_id = row["park_id"], row["scene_id"]
         if park_id not in parks:
             raise ValueError(f"{path}: парк {park_id!r} отсутствует в parks.csv")
