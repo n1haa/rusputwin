@@ -1,0 +1,137 @@
+{
+  "park_id": "kr_chistyakov",
+  "scene_id": "S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110",
+  "source_rgb_sha256": "f2b8b0da47f32aa92b1965527ebcd61e3b104c7782fb3a79f7575a5815778c4a",
+  "reference_image": "results/figures/annotation/kr_chistyakov/kr_chistyakov_rgb_grid.png",
+  "annotator": "assistant_visual_rgb",
+  "human_verified": false,
+  "window_convention": "[row_start, row_stop, col_start, col_stop]; zero-based; stop exclusive",
+  "selections": [
+    {
+      "label": 1,
+      "window": [
+        8,
+        12,
+        13,
+        18
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        13,
+        19,
+        10,
+        14
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        10,
+        16,
+        48,
+        52
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        21,
+        25,
+        43,
+        47
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        20,
+        24,
+        55,
+        59
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        28,
+        31,
+        16,
+        19
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        37,
+        41,
+        57,
+        61
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        4,
+        7,
+        28,
+        30
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        13,
+        16,
+        34,
+        36
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        17,
+        19,
+        23,
+        25
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        22,
+        24,
+        10,
+        11
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        25,
+        27,
+        23,
+        25
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        34,
+        37,
+        32,
+        34
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        39,
+        42,
+        38,
+        40
+      ]
+    }
+  ]
+}

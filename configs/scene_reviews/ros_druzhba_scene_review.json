@@ -1,0 +1,32 @@
+{
+  "park_id": "ros_druzhba",
+  "scene_id": "S2A_MSIL2A_20260824T082021_N0512_R121_T37TEN_20260824T134110",
+  "date": "2026-08-24",
+  "reviewer": "assistant_visual_review",
+  "reviewed_at": "2026-12-15T11:27:12.130402+00:00",
+  "status": "accepted",
+  "scene_cloud_limit_percent": 10,
+  "scene_cloud_percent": 0.000189,
+  "threshold_relaxed": false,
+  "review_scope": "downloaded_local_scene_only; not a new catalogue search",
+  "method": "Enlarged native True Color (TCI) with 200 m context and fixed-scale B04/B03/B02 BOA view",
+  "visible_clouds_over_park": false,
+  "visible_haze_over_park": false,
+  "visible_cloud_shadows_over_park": false,
+  "limitations": "Visual assessment at native 10 m; subtle atmospheric effects cannot be ruled out",
+  "review_image": "results/figures/scene_review/ros_druzhba/ros_druzhba_true_color_review.png",
+  "review_image_sha256": "4f4201b97c37959be79497a49484566c3b1262fd2473268165ddbbe31120d7fe",
+  "source_tci_sha256": "8edbd47a727b93b8f1da97db467120a7e179bbc8b154c8627efb7c113fcc8f2a",
+  "source_tile_metadata_sha256": "21c5e8484700b30118006bc35a47e59372172b76400ac5945720d4b50837a580",
+  "boundary_sha256": "ac72ac412270d38469d875872ac5c5c7e92fcd2bc0c467fd5a35fef5b8a7a755",
+  "screening_report": "results/tables/ros_druzhba_cloud_screening.json",
+  "excluded_dates": [
+    {
+      "date": "2026-08-27",
+      "scene_id": "S2B_MSIL2A_20260827T081559_N0512_R121_T37TEN_20260827T122142",
+      "reason": "scene cloud 95.621443%; local park SCL cloud 100%",
+      "evidence": "previous local inspection in this session before the scene was replaced",
+      "rechecked_in_this_run": false
+    }
+  ]
+}

@@ -30,7 +30,7 @@ collection:
   stac_url: https://earth-search.aws.element84.com/v1
   stac_collection: sentinel-2-l2a
   date_from: "2026-06-01"
-  date_to: "2026-07-31"
+  date_to: "2026-08-31"
   max_cloud_cover: 10
   max_park_cloud_cover: 10
   min_park_usable_cover: 90

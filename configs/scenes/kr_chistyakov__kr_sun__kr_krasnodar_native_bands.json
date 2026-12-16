@@ -1,0 +1,216 @@
+{
+  "scene_id": "S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110",
+  "date": "2026-08-24",
+  "tile_id": "37TDK",
+  "park_ids": [
+    "kr_chistyakov",
+    "kr_sun",
+    "kr_krasnodar"
+  ],
+  "representation": "original_L2A_DN",
+  "resolution_m": 10,
+  "calibration_applied": false,
+  "resampling": "none",
+  "brightness_stretch": false,
+  "color_palette": false,
+  "qgis_check": "not_run_QGIS_not_found_on_this_computer",
+  "validation": "SHA256 byte equality and full raster decoding with GDAL/Rasterio",
+  "bands": {
+    "B02": {
+      "source": "data/raw/kr/GRANULE/L2A_T37TDK_A058348_20260824T082028/IMG_DATA/R10m/T37TDK_20260824T082021_B02_10m.jp2",
+      "path": "data/raw/S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110/kr_chistyakov__kr_sun__kr_krasnodar_B02_10m.jp2",
+      "sha256": "909249525d6bccbc51c2ef48fd8129f4ddab6e40e6cc4697f0b6d61c7b5baa63",
+      "bytes": 107133374,
+      "dtype": "uint16",
+      "width": 10980,
+      "height": 10980,
+      "min_dn": 0,
+      "max_dn": 20688,
+      "full_read_passed": true,
+      "calibration": {
+        "xml_band_id": 1,
+        "boa_quantification_value": 10000.0,
+        "boa_add_offset_dn": -1000.0,
+        "reflectance_scale": 0.0001,
+        "reflectance_offset": -0.1,
+        "converted_to_reflectance_on_export": false
+      }
+    },
+    "B03": {
+      "source": "data/raw/kr/GRANULE/L2A_T37TDK_A058348_20260824T082028/IMG_DATA/R10m/T37TDK_20260824T082021_B03_10m.jp2",
+      "path": "data/raw/S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110/kr_chistyakov__kr_sun__kr_krasnodar_B03_10m.jp2",
+      "sha256": "e65bd7d69d07f87a368baa83560b04b99cbbfc8e4b23fde831625232bd5ae824",
+      "bytes": 109693408,
+      "dtype": "uint16",
+      "width": 10980,
+      "height": 10980,
+      "min_dn": 625,
+      "max_dn": 19340,
+      "full_read_passed": true,
+      "calibration": {
+        "xml_band_id": 2,
+        "boa_quantification_value": 10000.0,
+        "boa_add_offset_dn": -1000.0,
+        "reflectance_scale": 0.0001,
+        "reflectance_offset": -0.1,
+        "converted_to_reflectance_on_export": false
+      }
+    },
+    "B04": {
+      "source": "data/raw/kr/GRANULE/L2A_T37TDK_A058348_20260824T082028/IMG_DATA/R10m/T37TDK_20260824T082021_B04_10m.jp2",
+      "path": "data/raw/S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110/kr_chistyakov__kr_sun__kr_krasnodar_B04_10m.jp2",
+      "sha256": "9ece0a994a0778eea6510ec3e61a59bff64bd247015a3e0c74ab10ca765f9ecd",
+      "bytes": 107437066,
+      "dtype": "uint16",
+      "width": 10980,
+      "height": 10980,
+      "min_dn": 659,
+      "max_dn": 18422,
+      "full_read_passed": true,
+      "calibration": {
+        "xml_band_id": 3,
+        "boa_quantification_value": 10000.0,
+        "boa_add_offset_dn": -1000.0,
+        "reflectance_scale": 0.0001,
+        "reflectance_offset": -0.1,
+        "converted_to_reflectance_on_export": false
+      }
+    },
+    "B08": {
+      "source": "data/raw/kr/GRANULE/L2A_T37TDK_A058348_20260824T082028/IMG_DATA/R10m/T37TDK_20260824T082021_B08_10m.jp2",
+      "path": "data/raw/S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110/kr_chistyakov__kr_sun__kr_krasnodar_B08_10m.jp2",
+      "sha256": "30d1ad77ec6b601f2d9c5ebf08cbb985ba5c3f9adc709cfab8a2bf443fe9b28a",
+      "bytes": 126005065,
+      "dtype": "uint16",
+      "width": 10980,
+      "height": 10980,
+      "min_dn": 0,
+      "max_dn": 17494,
+      "full_read_passed": true,
+      "calibration": {
+        "xml_band_id": 7,
+        "boa_quantification_value": 10000.0,
+        "boa_add_offset_dn": -1000.0,
+        "reflectance_scale": 0.0001,
+        "reflectance_offset": -0.1,
+        "converted_to_reflectance_on_export": false
+      }
+    }
+  },
+  "rgb": {
+    "path": "data/rgb/S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110/kr_chistyakov__kr_sun__kr_krasnodar_RGB.vrt",
+    "band_order": [
+      "B04",
+      "B03",
+      "B02"
+    ],
+    "exact_pixel_equality": true
+  },
+  "crs": "EPSG:32637",
+  "transform": [
+    10.0,
+    0.0,
+    399960.0,
+    0.0,
+    -10.0,
+    5000040.0
+  ],
+  "radiometry": {
+    "processing_baseline": "05.12",
+    "stored_values": "original_L2A_DN",
+    "converted_to_reflectance_on_export": false,
+    "evidence": "Copied JP2 files are byte-identical to native SAFE; raster scale=1, offset=0",
+    "formula": "reflectance = (DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE",
+    "equivalent_formula": "reflectance = DN * reflectance_scale + reflectance_offset",
+    "special_values_excluded_from_conversion": {
+      "NODATA": 0,
+      "SATURATED": 65535
+    },
+    "bands": {
+      "B02": {
+        "xml_band_id": 1,
+        "boa_quantification_value": 10000.0,
+        "boa_add_offset_dn": -1000.0,
+        "reflectance_scale": 0.0001,
+        "reflectance_offset": -0.1,
+        "converted_to_reflectance_on_export": false
+      },
+      "B03": {
+        "xml_band_id": 2,
+        "boa_quantification_value": 10000.0,
+        "boa_add_offset_dn": -1000.0,
+        "reflectance_scale": 0.0001,
+        "reflectance_offset": -0.1,
+        "converted_to_reflectance_on_export": false
+      },
+      "B04": {
+        "xml_band_id": 3,
+        "boa_quantification_value": 10000.0,
+        "boa_add_offset_dn": -1000.0,
+        "reflectance_scale": 0.0001,
+        "reflectance_offset": -0.1,
+        "converted_to_reflectance_on_export": false
+      },
+      "B08": {
+        "xml_band_id": 7,
+        "boa_quantification_value": 10000.0,
+        "boa_add_offset_dn": -1000.0,
+        "reflectance_scale": 0.0001,
+        "reflectance_offset": -0.1,
+        "converted_to_reflectance_on_export": false
+      }
+    },
+    "formula_reference": "https://sentiwiki.copernicus.eu/web/s2-products",
+    "other_outputs": {
+      "data/native_dn": "original DN; conversion not applied",
+      "data/rgb": "VRT references original DN; conversion not applied",
+      "data/processed": "spectral bands already converted to reflectance by prepare_local_parks.py"
+    }
+  },
+  "product_metadata": {
+    "source": "data/raw/kr/MTD_MSIL2A.xml",
+    "path": "data/raw/S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110/MTD_MSIL2A.xml",
+    "sha256": "5f9777757a444489fb606757c620d767f8c2ead895db37429d5a9e7ddae703d7",
+    "bytes": 55288,
+    "byte_equality": true
+  },
+  "scl": {
+    "source": "data/raw/kr/GRANULE/L2A_T37TDK_A058348_20260824T082028/IMG_DATA/R20m/T37TDK_20260824T082021_SCL_20m.jp2",
+    "path": "data/raw/S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110/kr_chistyakov__kr_sun__kr_krasnodar_SCL_20m.jp2",
+    "sha256": "7fa4dab03a80c77f3ad5bc848c51ac5ffdc32b474b75d4230c6af1aea02f25cd",
+    "bytes": 1746324,
+    "byte_equality": true,
+    "resolution_m": 20,
+    "dtype": "uint8",
+    "width": 5490,
+    "height": 5490,
+    "crs": "EPSG:32637",
+    "transform": [
+      20.0,
+      0.0,
+      399960.0,
+      0.0,
+      -20.0,
+      5000040.0
+    ],
+    "class_counts": {
+      "2": 10328,
+      "3": 831133,
+      "4": 15702891,
+      "5": 4632331,
+      "6": 7410172,
+      "7": 160999,
+      "8": 703419,
+      "9": 688778,
+      "10": 47,
+      "11": 2
+    },
+    "full_read_passed": true,
+    "resampling": "none",
+    "representation": "categorical_class_codes",
+    "reflectance_scale": null,
+    "reflectance_offset": null,
+    "radiometric_calibration": "not_applicable"
+  },
+  "scene_manifest": "data/raw/S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110/kr_chistyakov__kr_sun__kr_krasnodar_native_bands.json"
+}

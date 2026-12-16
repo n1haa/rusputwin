@@ -1,0 +1,110 @@
+{
+  "park_id": "kr_krasnodar",
+  "scene_id": "S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110",
+  "source_rgb_sha256": "02ada60c9906925183e8c4dc4ad9309448198921b38e78aa78b91d6aad52d270",
+  "reference_image": "results/figures/annotation/kr_krasnodar/kr_krasnodar_rgb_grid.png",
+  "annotator": "assistant_visual_rgb",
+  "human_verified": false,
+  "window_convention": "[row_start, row_stop, col_start, col_stop]; zero-based; stop exclusive",
+  "selections": [
+    {
+      "label": 1,
+      "window": [
+        71,
+        75,
+        84,
+        89
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        81,
+        85,
+        68,
+        72
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        66,
+        70,
+        60,
+        63
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        95,
+        99,
+        47,
+        51
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        120,
+        124,
+        43,
+        46
+      ]
+    },
+    {
+      "label": 1,
+      "window": [
+        32,
+        37,
+        122,
+        124
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        33,
+        38,
+        111,
+        118
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        89,
+        91,
+        12,
+        22
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        98,
+        102,
+        32,
+        34
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        107,
+        111,
+        3,
+        6
+      ]
+    },
+    {
+      "label": 0,
+      "window": [
+        66,
+        69,
+        50,
+        55
+      ]
+    }
+  ]
+}
