@@ -11,14 +11,14 @@ from xml.etree import ElementTree as ET
 
 import numpy as np
 import rasterio
+from check_local_scenes import check_park
 from matplotlib.figure import Figure
+from prepare_local_parks import native_metadata, sha256
 from rasterio.features import geometry_window
 from rasterio.warp import transform_geom
 from rasterio.windows import bounds
 from shapely.geometry import shape
 
-from check_local_scenes import check_park
-from prepare_local_parks import native_metadata, sha256
 from rusputwin.data.storage import save_json
 from rusputwin.utils.config import load_config
 
@@ -46,7 +46,6 @@ def review_materials(row, threshold):
     feature = json.loads(boundary_path.read_text(encoding="utf-8-sig"))["features"][0]
     with rasterio.open(tci_files[0]) as source:
         geometry = shape(transform_geom("EPSG:4326", source.crs, feature["geometry"]))
-        park_window = geometry_window(source, [geometry])
         context_window = geometry_window(source, [geometry.buffer(200)])
         tci = np.moveaxis(source.read(window=context_window), 0, -1)
         tci_bounds = bounds(context_window, source.transform)
@@ -69,9 +68,11 @@ def review_materials(row, threshold):
     figure = Figure(figsize=(16, 8), layout="constrained")
     axes = figure.subplots(1, 2)
     for ax, image, extent, title in zip(
-        axes, (tci, rgba), (tci_bounds, rgb_bounds),
-        ("True Color (TCI): парк и окружение 200 м",
-         "Парк крупно: B04/B03/B02, BOA 0–0.3, γ=2.2"), strict=True,
+        axes,
+        (tci, rgba),
+        (tci_bounds, rgb_bounds),
+        ("True Color (TCI): парк и окружение 200 м", "Парк крупно: B04/B03/B02, BOA 0–0.3, γ=2.2"),
+        strict=True,
     ):
         west, south, east, north = extent
         ax.imshow(image, extent=(west, east, south, north), interpolation="nearest")
@@ -93,10 +94,12 @@ def review_materials(row, threshold):
     figure_path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(figure_path, dpi=140)
     payload = {
-        **checked, "scene_cloud_percent": cloud_percent,
+        **checked,
+        "scene_cloud_percent": cloud_percent,
         "scene_cloud_limit_percent": threshold,
         "passes_scene_filter": cloud_percent <= threshold,
-        "threshold_relaxed": False, "visual_status": "pending",
+        "threshold_relaxed": False,
+        "visual_status": "pending",
         "source_tile_metadata": tile_files[0].relative_to(ROOT).as_posix(),
         "source_tile_metadata_sha256": sha256(tile_files[0]),
         "source_tci": tci_files[0].relative_to(ROOT).as_posix(),
@@ -104,15 +107,31 @@ def review_materials(row, threshold):
         "boundary_sha256": sha256(boundary_path),
         "review_image": figure_path.relative_to(ROOT).as_posix(),
         "review_image_sha256": sha256(figure_path),
-        "display": {"context_buffer_m": 200, "zoom": "native_10m_pixels_enlarged",
-                    "rgb_bands": ["B04", "B03", "B02"], "boa_range": [0, 0.3],
-                    "gamma": 2.2, "interpolation": "nearest"},
+        "display": {
+            "context_buffer_m": 200,
+            "zoom": "native_10m_pixels_enlarged",
+            "rgb_bands": ["B04", "B03", "B02"],
+            "boa_range": [0, 0.3],
+            "gamma": 2.2,
+            "interpolation": "nearest",
+        },
     }
     save_json(ROOT / "results/tables" / f"{pid}_cloud_screening.json", payload)
-    print(json.dumps({key: payload[key] for key in (
-        "park_id", "date", "scene_cloud_percent", "passes_scene_filter",
-        "cloud_percent", "cloud_shadow_percent",
-    )}))
+    print(
+        json.dumps(
+            {
+                key: payload[key]
+                for key in (
+                    "park_id",
+                    "date",
+                    "scene_cloud_percent",
+                    "passes_scene_filter",
+                    "cloud_percent",
+                    "cloud_shadow_percent",
+                )
+            }
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ from rasterio.errors import RasterioError
 from rasterio.transform import Affine
 
 from rusputwin.data.storage import write_rows
-from rusputwin.features.ndvi import MASK_NODATA, NDVI_NODATA
+from rusputwin.features.ndvi import MASK_NODATA, NDVI_NODATA, classify_ndvi_values
 from rusputwin.preprocessing.loader import Grid
 
 logger = logging.getLogger(__name__)
@@ -77,10 +77,10 @@ def _read_raster(path: Path) -> _Raster:
         raise ValueError(f"{path}: ошибка открытия или чтения через Rasterio ({exc})") from exc
 
 
-def _validate_grids(park: _Raster, mask: _Raster, ndvi: _Raster) -> None:
+def _validate_grids(park: _Raster, *rasters: _Raster) -> None:
     """Проверить общую сетку и проекцию с единицами в метрах."""
     reference = park.grid
-    for raster in (mask, ndvi):
+    for raster in rasters:
         grid = raster.grid
         if grid.shape != reference.shape:
             raise ValueError(f"{raster.path}: размеры {grid.shape} вместо {reference.shape}")
@@ -100,8 +100,7 @@ def _pixel_area_m2(transform: Affine) -> float:
     return area
 
 
-def _validate_pixels(park: _Raster, mask: _Raster, ndvi: _Raster) -> tuple[NDArray, NDArray]:
-    """Вернуть коды внутри контура и NDVI, сверив пригодность по каждому пикселю."""
+def _validate_boundary(park: _Raster) -> NDArray[np.bool_]:
     boundary = park.values.data
     if not np.isin(boundary, (0, 1)).all():
         raise ValueError(f"{park.path}: допустимы только коды 0 и 1")
@@ -110,14 +109,10 @@ def _validate_pixels(park: _Raster, mask: _Raster, ndvi: _Raster) -> tuple[NDArr
         raise ValueError(f"{park.path}: пустой контур (N = 0)")
     if np.any(inside & np.ma.getmaskarray(park.values)) or park.nodata == 1:
         raise ValueError(f"{park.path}: пиксели контура с кодом 1 помечены как NoData")
+    return inside
 
-    if not np.isin(mask.values.data, (0, 1, MASK_NODATA)).all():
-        raise ValueError(f"{mask.path}: допустимы только коды 0, 1 и 255")
-    classes = mask.values.data[inside]
-    classified = classes != MASK_NODATA
-    if np.any(classified & (np.ma.getmaskarray(mask.values)[inside] | (classes == mask.nodata))):
-        raise ValueError(f"{mask.path}: пиксели класса 0 или 1 внутри парка помечены как NoData")
 
+def _ndvi_inside(ndvi: _Raster, inside: NDArray[np.bool_]) -> tuple[NDArray, NDArray[np.bool_]]:
     values = ndvi.values.data[inside]
     present = np.isfinite(values) & (values != NDVI_NODATA)
     present &= ~np.ma.getmaskarray(ndvi.values)[inside]
@@ -125,6 +120,20 @@ def _validate_pixels(park: _Raster, mask: _Raster, ndvi: _Raster) -> tuple[NDArr
         present &= values != ndvi.nodata
     if np.any(present & ((values < -1) | (values > 1))):
         raise ValueError(f"{ndvi.path}: внутри парка есть значения NDVI вне диапазона [-1, 1]")
+    return values, present
+
+
+def _validate_pixels(park: _Raster, mask: _Raster, ndvi: _Raster) -> tuple[NDArray, NDArray]:
+    """Вернуть коды внутри контура и NDVI, сверив пригодность по каждому пикселю."""
+    inside = _validate_boundary(park)
+    if not np.isin(mask.values.data, (0, 1, MASK_NODATA)).all():
+        raise ValueError(f"{mask.path}: допустимы только коды 0, 1 и 255")
+    classes = mask.values.data[inside]
+    classified = classes != MASK_NODATA
+    if np.any(classified & (np.ma.getmaskarray(mask.values)[inside] | (classes == mask.nodata))):
+        raise ValueError(f"{mask.path}: пиксели класса 0 или 1 внутри парка помечены как NoData")
+
+    values, present = _ndvi_inside(ndvi, inside)
     missing_ndvi = np.count_nonzero(classified & ~present)
     missing_class = np.count_nonzero(present & ~classified)
     if missing_ndvi or missing_class:
@@ -148,8 +157,8 @@ def _calculate_summary(
 ) -> ParkSummary:
     """Посчитать площади, доли и средний NDVI по проверенным массивам."""
     n = classes.size
-    g = np.count_nonzero(classes == 1)
-    b = np.count_nonzero(classes == 0)
+    g = int(np.count_nonzero(classes == 1))
+    b = int(np.count_nonzero(classes == 0))
     v = g + b
     m = n - v
     area_ha = n * pixel_area_m2 / M2_PER_HECTARE
@@ -247,6 +256,36 @@ def summarize_park(
         raise OSError(f"Парк {park_id!r}: {exc}") from exc
     except ValueError as exc:
         raise ValueError(f"Парк {park_id!r}: {exc}") from exc
+
+
+def reclassify_park(
+    park_path: Path,
+    ndvi_path: Path,
+    *,
+    threshold: float,
+    park_id: str,
+    park_name: str,
+    city: str,
+    date: Date,
+) -> tuple[ParkSummary, NDArray[np.uint8], NDArray[np.bool_]]:
+    """Пересчитать маску и показатели из готового индекса и контура парка."""
+    park, ndvi = _read_raster(park_path), _read_raster(ndvi_path)
+    _validate_grids(park, ndvi)
+    inside = _validate_boundary(park)
+    values, present = _ndvi_inside(ndvi, inside)
+    mask = np.full(inside.shape, MASK_NODATA, dtype=np.uint8)
+    mask[inside] = classify_ndvi_values(np.where(present, values, np.nan), threshold)
+    summary = _calculate_summary(
+        mask[inside],
+        values[present],
+        _pixel_area_m2(park.grid.transform),
+        park_id=park_id,
+        park_name=park_name,
+        city=city,
+        date=date.isoformat(),
+        model_name=None,
+    )
+    return summary, mask, inside
 
 
 def calculate_park_statistics(

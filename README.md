@@ -36,6 +36,7 @@ flowchart LR
 | Геоданные | GeoPandas, Rasterio, Shapely, OSMnx, PyProj |
 | Машинное обучение | Scikit-learn, Joblib |
 | Графики, карты и интерфейс | Matplotlib, Seaborn, Plotly, Folium, Streamlit, Streamlit-Folium |
+| Сайт и HTTP API | HTML, CSS, JavaScript, FastAPI, Uvicorn, Pydantic |
 | Конфигурация и разработка | PyYAML, Python-dotenv, Jupyter, Pytest, Ruff |
 
 ## Структура репозитория
@@ -45,8 +46,9 @@ flowchart LR
 configs/         общая конфигурация
 data/            raw, processed, boundaries, metadata, annotations, datasets, samples
 notebooks/       пять планов исследований в Jupyter
-src/rusputwin/   data, preprocessing, features, models, evaluation, analytics, utils
+src/rusputwin/   data, preprocessing, features, models, evaluation, analytics, backend, utils
 app/             точка входа Streamlit, components и pages
+frontend/        сайт, изображения парков и опубликованный JSON статистики
 models/          локальные файлы обученных моделей
 results/         masks, figures, tables
 tests/           проверки инфраструктуры и сбора данных
@@ -89,7 +91,7 @@ python -m ruff check .
 python -m ruff format --check .
 ```
 
-Чтобы открыть стартовую страницу, запустите `python -m streamlit run app/main.py`. Для работы с планами исследований используйте `python -m jupyter lab`. Подробности, варианты запуска без активации и решение проблем описаны в [руководстве по установке](docs/setup.md).
+Чтобы открыть сайт вместе с API, запустите `python -m uvicorn rusputwin.backend.main:app --host 127.0.0.1 --port 8000`. Для прежней стартовой страницы Streamlit используйте `python -m streamlit run app/main.py`, для работы с планами исследований — `python -m jupyter lab`. Подробности, варианты запуска без активации и решение проблем описаны в [руководстве по установке](docs/setup.md).
 
 ## Сбор границ парков и снимков
 
@@ -131,15 +133,76 @@ python scripts/process.py --threshold 0.3
 
 ## Сайт
 
-Из корня репозитория запустите статический сервер.
+В активном окружении Python 3.11 из корня репозитория установите зависимости (в том числе если окружение было создано до добавления FastAPI):
+
+```sh
+python -m pip install -r requirements-dev.txt -e .
+```
+
+Запустите сайт и backend одной командой:
+
+```sh
+python -m uvicorn rusputwin.backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Эта команда запускает сайт и API на одном порту. Остановить сервер можно сочетанием `Ctrl+C`.
+
+[Открыть сайт с реальными данными](http://localhost:8000/#parks) для шести парков за 24 августа 2026 года. Готовые RGB, NDVI и маски находятся в `frontend/images/`, а GeoTIFF с NDVI и контуром для пересчёта порога — в `results/<id>/`. После установки зависимостей этого комплекта достаточно для запуска и просмотра.
+
+[Открыть демо](http://localhost:8000/?demo=1#parks) с синтетической статистикой шести парков. Демо читает `frontend/data/parks.demo.json`. Чтобы обновить его, запустите `python scripts/run_analytics.py --demo`.
+
+[Инструкция по сайту и сценарий защиты](docs/site.md) · [Архитектура](docs/architecture.md) · [Контракт API](docs/api.md).
+
+### API
+
+| GET-маршрут | Результат |
+| --- | --- |
+| [`/api/health`](http://localhost:8000/api/health) | `{"status":"ok"}` — сервер отвечает независимо от наличия статистики |
+| [`/api/parks`](http://localhost:8000/api/parks) | Массив из шести парков со всеми полями статистики из `parks.json` |
+| [`/api/parks/ros_druzhba`](http://localhost:8000/api/parks/ros_druzhba) | Статистика конкретного парка по `id` (`404`, если парк не найден) |
+| [`/docs`](http://localhost:8000/docs) | Интерактивная документация Swagger |
+
+При каждом запросе статистики API читает `frontend/data/parks.json` и проверяет его по `data/parks.csv`. Если экспорт отсутствует или некорректен, возвращается HTTP `503`; демонстрационные данные не подставляются вместо реальных. Чтение статистики готовых парков не запускает пересчёт NDVI. Команда `python scripts/process.py` по-прежнему пересчитывает `frontend/data/parks.json` и снимки `frontend/images/<id>/{rgb,ndvi,mask}.png`. После успешного пересчёта API отдаёт новый экспорт без перезапуска сервера — достаточно обновить страницу.
+
+**Пользовательские снимки.** `POST /api/analyses` принимает одноканальные
+GeoTIFF B04/B08 с готовой отражательной способностью, опциональные B02/B03,
+SCL и маску территории, а также порог NDVI. Возвращает статистику и ссылки
+на PNG. Получение и удаление результатов доступны по уникальному UUID;
+данные шести парков остаются неизменными. На сайте откройте
+[«Анализ собственного снимка»](http://localhost:8000/#analysis), выберите
+B04 и B08, при необходимости дополнительные каналы и маски, задайте
+порог NDVI и нажмите «Запустить анализ». Сайт показывает ход загрузки и
+расчёта, изображения, показатели и предупреждения API. Кнопка «Новый
+анализ» очищает форму для следующей загрузки, не удаляя сохранённый результат.
+Форма работает при запуске через FastAPI; статический режим поддерживает
+только просмотр готовых парков.
+
+**Интерактивный порог.** В карточке парка или в результатах пользовательского
+снимка выберите порог от 0 до 1 с шагом 0.05 и нажмите «Пересчитать результаты».
+Сайт обновит маску и показатели из сохранённого NDVI. Кнопка «Сбросить до 0,3»
+сразу применяет исходный порог. Пересчёты парков сохраняются отдельно от
+опубликованных результатов.
+
+[Контракт API, пример запроса и правила подготовки файлов](docs/api.md).
+
+Прежний статический запуск также поддерживается, но без API:
 
 ```sh
 python3 -m http.server 8000 --directory frontend
 ```
 
-[Открыть демо](http://localhost:8000/?demo=1#parks) со статистикой шести парков. Демо читает `frontend/data/parks.demo.json`, который уже есть в Git. Чтобы пересчитать его, запустите `python scripts/run_analytics.py --demo`.
+При таком запуске сайт читает прежний статический JSON напрямую. Не запускайте два сервера на порту 8000 одновременно.
 
-[Открыть сайт с реальными данными](http://localhost:8000/) для шести парков за 24 августа 2026 года. Команда `python scripts/process.py` пересчитывает `frontend/data/parks.json` и снимки `frontend/images/<id>/{rgb,ndvi,mask}.png`.
+Полный набор проверок:
+
+```sh
+python -m pytest
+python -m ruff check .
+python -m ruff format --check .
+python -m pip check
+```
+
+Для сетевого теста сбора одного парка через OpenStreetMap и Earth Search задайте переменную окружения `RUSPUTWIN_LIVE_TEST=1` и выполните `python -m pytest -m integration`.
 
 ## Командная разработка
 

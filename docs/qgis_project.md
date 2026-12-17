@@ -166,7 +166,12 @@ QGIS 3.32+ команду, которая выберет слой, включи�
 
 ```python
 from pathlib import Path
-exec((Path(QgsProject.instance().homePath()) / "scripts/start_parks_editing.py").read_text(encoding="utf-8"))
+
+exec(
+    (Path(QgsProject.instance().homePath()) / "scripts/start_parks_editing.py").read_text(
+        encoding="utf-8"
+    )
+)
 ```
 
 Затем сохраняйте изменения слоя кнопкой «Сохранить правки». Проверка данных и настроек

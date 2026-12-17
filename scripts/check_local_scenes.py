@@ -21,8 +21,12 @@ from shapely.validation import explain_validity
 
 BANDS = ("B02", "B03", "B04", "B08")
 EXPECTED_IDS = {
-    "ros_ostrovsky", "ros_revolution", "ros_druzhba",
-    "kr_chistyakov", "kr_sun", "kr_krasnodar",
+    "ros_ostrovsky",
+    "ros_revolution",
+    "ros_druzhba",
+    "kr_chistyakov",
+    "kr_sun",
+    "kr_krasnodar",
 }
 
 
@@ -54,21 +58,25 @@ def check_park(root, row):
     paths = {}
     for band in (*BANDS, "SCL"):
         resolution = 20 if band == "SCL" else 10
-        matches = list(scene_dir.glob(
-            f"GRANULE/*/IMG_DATA/R{resolution}m/*_{band}_{resolution}m.jp2"
-        ))
+        matches = list(
+            scene_dir.glob(f"GRANULE/*/IMG_DATA/R{resolution}m/*_{band}_{resolution}m.jp2")
+        )
         if len(matches) != 1:
             raise ValueError(f"{pid}: expected exactly one {band} file")
         paths[band] = matches[0]
     report = {
-        "park_id": pid, "city": row["city"], "name": row["name"],
-        "scene_id": scene_id, "date": date,
+        "park_id": pid,
+        "city": row["city"],
+        "name": row["name"],
+        "scene_id": scene_id,
+        "date": date,
         "boundary_path": boundary.relative_to(root).as_posix(),
         "geometry_valid": True,
         "boundary_accuracy": "user_supplied_not_verified_against_map",
         "pixel_selection": "pixel_centres_inside_polygon",
         "scl_resampling": "nearest_20m_to_10m",
-        "usable_scl_classes": [4, 5, 6], "bands": {},
+        "usable_scl_classes": [4, 5, 6],
+        "bands": {},
         "scl_path": paths["SCL"].relative_to(root).as_posix(),
     }
     with rasterio.open(paths["B04"]) as reference:
@@ -80,8 +88,10 @@ def check_park(root, row):
             return report
         window = geometry_window(reference, [mapping(projected)])
         mask = geometry_mask(
-            [mapping(projected)], (int(window.height), int(window.width)),
-            reference.window_transform(window), invert=True,
+            [mapping(projected)],
+            (int(window.height), int(window.width)),
+            reference.window_transform(window),
+            invert=True,
         )
         count = int(mask.sum())
         if count == 0:
@@ -90,7 +100,9 @@ def check_park(root, row):
         for band in BANDS:
             with rasterio.open(paths[band]) as source:
                 if (source.crs, source.transform, source.shape) != (
-                    reference.crs, reference.transform, reference.shape
+                    reference.crs,
+                    reference.transform,
+                    reference.shape,
                 ):
                     raise ValueError(f"{pid}: {band} grid differs from B04")
                 samples = source.read(1, window=window, masked=True)
@@ -104,13 +116,16 @@ def check_park(root, row):
             scl_geometry = shape(transform_geom("EPSG:4326", source.crs, mapping(geometry)))
             report["scl_fully_inside_tile"] = box(*source.bounds).covers(scl_geometry)
             with WarpedVRT(
-                source, crs=reference.crs, transform=reference.transform,
-                width=reference.width, height=reference.height,
+                source,
+                crs=reference.crs,
+                transform=reference.transform,
+                width=reference.width,
+                height=reference.height,
                 resampling=Resampling.nearest,
             ) as vrt:
                 scl = vrt.read(1, window=window)
         classes, counts = np.unique(scl[mask], return_counts=True)
-        report["scl_counts"] = {str(int(k)): int(v) for k, v in zip(classes, counts)}
+        report["scl_counts"] = {str(int(k)): int(v) for k, v in zip(classes, counts, strict=True)}
         report["park_pixels_10m"] = count
 
         def percent(selection):
@@ -139,8 +154,14 @@ def main():
         path = output / f"{row['id']}_scene_check.json"
         path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         keys = (
-            "park_id", "date", "area_ha", "fully_inside_tile", "spectral_valid_percent",
-            "cloud_percent", "cloud_shadow_percent", "usable_percent",
+            "park_id",
+            "date",
+            "area_ha",
+            "fully_inside_tile",
+            "spectral_valid_percent",
+            "cloud_percent",
+            "cloud_shadow_percent",
+            "usable_percent",
         )
         print(json.dumps({key: report.get(key) for key in keys}))
 

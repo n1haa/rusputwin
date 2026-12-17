@@ -148,6 +148,8 @@ def test_native_dn_conversion_masks_zero_and_exposes_threshold_api(tmp_path):
     completed = _run(tmp_path, "--park", "a")
     assert completed.returncode == 0, completed.stderr
     results = tmp_path / "results/a"
+    with rasterio.open(results / "park.tif") as boundary:
+        np.testing.assert_array_equal(boundary.read(1), PARK)
     with rasterio.open(results / "mask.tif") as mask:
         np.testing.assert_array_equal(mask.read(1), EXPECTED_MASK)
     classify_ndvi(results / "ndvi.tif", results / "higher.tif", threshold=0.5)

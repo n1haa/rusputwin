@@ -5,9 +5,13 @@ from datetime import date
 from math import isclose
 from pathlib import Path
 from sys import float_info
+from typing import TYPE_CHECKING
 
-from rusputwin.analytics.statistics import ParkStatistics, read_parks
+from rusputwin.analytics.catalog import read_parks
 from rusputwin.data.storage import save_json
+
+if TYPE_CHECKING:
+    from rusputwin.analytics.statistics import ParkStatistics
 
 FIELDS = {
     "id",
@@ -88,7 +92,7 @@ def validate_parks_json(payload: object, parks_csv: Path) -> None:
 
 
 def export_parks_json(
-    results: Iterable[ParkStatistics], parks_csv: Path, output_path: Path
+    results: Iterable["ParkStatistics"], parks_csv: Path, output_path: Path
 ) -> Path:
     """Сохранить полный проверенный массив атомарно и вернуть путь к JSON."""
     payload = []

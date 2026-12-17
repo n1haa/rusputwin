@@ -30,7 +30,7 @@ from rusputwin.features.ndvi import (
 from rusputwin.features.ndvi_inputs import ParkInputs, load_park
 from rusputwin.features.ndvi_preview import CHECK_THRESHOLDS, export_comparison, export_images
 from rusputwin.preprocessing.loader import Grid
-from rusputwin.preprocessing.raster_io import save_processed_image
+from rusputwin.preprocessing.raster_io import save_mask, save_processed_image
 from rusputwin.utils.config import NdviConfig
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,6 +78,7 @@ def _write_rasters(
     )
     _verify_raster(ndvi_path, values, park.grid, NDVI_NODATA)
     _verify_raster(mask_path, mask, park.grid, MASK_NODATA)
+    save_mask(folder / "park.tif", park.inside, park.grid, tags=park.tags)
 
 
 def _compare(folder: Path, park_id: str, park: ParkInputs, ndvi: np.ndarray) -> list[dict]:

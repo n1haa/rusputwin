@@ -1,11 +1,12 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Зелёный каркас города</title>
+<link rel="icon" type="image/png" href="images/ros_druzhba/ndvi.png">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500&family=Oranienbaum&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
 <header class="hero" id="top">
-<nav><a href="#top" class="logo">Зелёный каркас</a><div><a href="#about">О проекте</a><a href="#cities">Города</a><a href="#parks">Парки</a><a href="#stats">Сравнение</a><a href="#method">Метод</a></div></nav>
+<nav><a href="#top" class="logo">Зелёный каркас</a><div><a href="#about">О проекте</a><a href="#cities">Города</a><a href="#parks">Парки</a><a href="#stats">Сравнение</a><a href="#analysis">Свой снимок</a><a href="#method">Метод</a></div></nav>
 <div class="glass"><h1>Зелёный каркас города</h1><p>Исследование и анализ озеленения городских парков на основе спутниковых данных.</p>
-<a class="btn light" href="#parks">Исследовать парки</a><a class="btn" href="#about">О проекте</a></div></header>
+<a class="btn light" href="#parks">Исследовать парки</a><a class="btn" href="#analysis">Анализ своего снимка</a><a class="btn" href="#about">О проекте</a></div></header>
 <main>
 <section id="about" class="about"><h2>Природа города в объективе спутника</h2>
 <div><p>Мы изучаем шесть парков Ростова-на-Дону и Краснодара по снимкам Sentinel-2. В QGIS выделяем границы, по индексу NDVI строим маску растительности и считаем долю зелени.</p></div>
@@ -21,16 +22,88 @@
 <div id="app" hidden>
 <div class="controls"><label>Город<select id="city"></select></label><label>Парк<select id="park"></select></label>
 <div class="tabs" id="tabs"><button data-v="all" aria-pressed="true">Все три</button><button data-v="rgb">Снимок</button><button data-v="ndvi">NDVI</button><button data-v="mask">Маска</button></div></div>
+<form id="park-recalculation" class="analysis-panel threshold-panel" hidden>
+  <div class="analysis-actions">
+    <div class="analysis-threshold"><label for="park-threshold">Порог NDVI</label><output for="park-threshold">0,3</output><input type="range" id="park-threshold" name="threshold" min="0" max="1" step="0.05" value="0.3"></div>
+    <button class="btn light" type="submit">Пересчитать результаты</button>
+    <button class="btn" type="button" data-reset>Сбросить до 0,3</button>
+  </div>
+  <p class="analysis-muted threshold-status" role="status"></p>
+  <p class="analysis-error" role="alert" hidden></p>
+</form>
 <div id="views" class="views" data-v="all"></div>
-<div class="legend"><span><i style="--c:#3f7d3a"></i>Растительность</span><span><i style="--c:#d6d6d2"></i>Прочая поверхность</span><span><i style="--c:#666"></i>Нет данных</span><span class="scale">NDVI −1 <b></b> 1</span><span id="meta"></span></div>
+<div class="legend"><span><i style="--c:#27834f"></i>Растительность</span><span><i style="--c:#d5d5d5"></i>Прочая поверхность</span><span><i style="--c:#555"></i>Нет данных</span><span class="scale">NDVI −1 <b></b> 1</span><span id="meta"></span></div>
 <dl id="metrics"></dl><p class="note">Доля зелени рассчитана по пригодной (безоблачной, с данными) площади.</p><div id="compare" hidden></div></div></section>
 <section id="stats" hidden><h2>Два города, шесть парков</h2><div id="totals" class="totals"></div><div id="bars"></div>
 <div class="scroll"><table><thead></thead><tbody></tbody></table></div></section>
+<section id="analysis" class="dark" aria-labelledby="analysis-heading">
+<h2 id="analysis-heading">Анализ собственного снимка</h2>
+<p class="analysis-intro">Загрузите спутниковые каналы, чтобы рассчитать NDVI и долю растительности на вашей территории.</p>
+<form id="analysis-form" class="analysis-panel" method="post" action="/api/analyses" enctype="multipart/form-data">
+  <div class="analysis-guide">
+    <h3>Подготовка файлов</h3>
+    <p>Одноканальные GeoTIFF (.tif, .tiff) с одинаковой географической сеткой, размерами и CRS. Спектральные каналы — готовая отражательная способность BOA (float32/float64, от 0 до 1), не исходные DN.</p>
+    <p class="analysis-muted">До 32 МиБ на файл, до 128 МиБ на запрос, до 4 млн пикселей и 8192 пикселей по каждой стороне. SCL и маску границ заранее приведите к сетке B04 методом ближайшего соседа.</p>
+  </div>
+  <fieldset id="analysis-fields">
+    <legend>Обязательные каналы</legend>
+    <div class="analysis-file-grid">
+      <label class="analysis-file" for="analysis-b04"><strong>B04 — красный</strong><small>Red · обязательно</small><input type="file" id="analysis-b04" name="B04" accept=".tif,.tiff" required></label>
+      <label class="analysis-file" for="analysis-b08"><strong>B08 — ближний инфракрасный</strong><small>NIR · обязательно</small><input type="file" id="analysis-b08" name="B08" accept=".tif,.tiff" required></label>
+    </div>
+    <h3 class="analysis-subheading">Дополнительные файлы</h3>
+    <p class="analysis-muted">Для цветного RGB-снимка нужны оба канала B02 и B03. Без SCL облака и тени не исключаются, без маски границ анализируется весь растр.</p>
+    <div class="analysis-file-grid">
+      <label class="analysis-file" for="analysis-b02"><strong>B02 — синий</strong><small>Для RGB</small><input type="file" id="analysis-b02" name="B02" accept=".tif,.tiff"></label>
+      <label class="analysis-file" for="analysis-b03"><strong>B03 — зелёный</strong><small>Для RGB</small><input type="file" id="analysis-b03" name="B03" accept=".tif,.tiff"></label>
+      <label class="analysis-file" for="analysis-scl"><strong>SCL — маска качества</strong><small>Коды классов 0–11</small><input type="file" id="analysis-scl" name="SCL" accept=".tif,.tiff"></label>
+      <label class="analysis-file" for="analysis-boundary"><strong>Маска границ</strong><small>1 — внутри, 0 — вне территории</small><input type="file" id="analysis-boundary" name="boundary" accept=".tif,.tiff"></label>
+    </div>
+    <div class="analysis-actions">
+      <div class="analysis-threshold"><label for="analysis-threshold">Порог NDVI</label><output for="analysis-threshold">0,3</output><input type="range" id="analysis-threshold" name="threshold" min="0" max="1" step="0.05" value="0.3"></div>
+      <button class="btn light" id="analysis-submit" type="submit">Запустить анализ</button>
+    </div>
+  </fieldset>
+  <div id="analysis-progress" class="analysis-progress" hidden>
+    <p id="analysis-status" role="status" aria-live="polite"></p>
+    <progress id="analysis-progress-bar" max="100" aria-label="Ход анализа"></progress>
+  </div>
+  <p id="analysis-error" class="analysis-error" role="alert" hidden></p>
+</form>
+<div id="analysis-result" hidden>
+  <div class="analysis-result-header">
+    <div><h3 id="analysis-result-heading" tabindex="-1">Результаты анализа</h3><p id="analysis-meta" class="analysis-muted"></p></div>
+    <button class="btn" id="analysis-new" type="button">Новый анализ</button>
+  </div>
+  <form id="analysis-recalculation" class="analysis-panel threshold-panel">
+    <div class="analysis-actions">
+      <div class="analysis-threshold"><label for="result-threshold">Порог NDVI</label><output for="result-threshold">0,3</output><input type="range" id="result-threshold" name="threshold" min="0" max="1" step="0.05" value="0.3"></div>
+      <button class="btn light" type="submit">Пересчитать результаты</button>
+      <button class="btn" type="button" data-reset>Сбросить до 0,3</button>
+    </div>
+    <p class="analysis-muted threshold-status" role="status"></p>
+    <p class="analysis-error" role="alert" hidden></p>
+  </form>
+  <div id="analysis-warnings" class="analysis-panel analysis-warnings" hidden>
+    <h3>Ограничения расчёта</h3>
+    <ul id="analysis-warning-list"></ul>
+  </div>
+  <div id="analysis-views" class="views analysis-views" data-v="all"></div>
+  <p id="analysis-rgb-note" class="analysis-muted" hidden>RGB-снимок не построен: загрузите одновременно B02 и B03.</p>
+  <div class="legend analysis-legend" aria-label="Условные обозначения">
+    <span><i style="--c:#27834f"></i>Растительность</span><span><i style="--c:#d5d5d5"></i>Прочая поверхность</span><span><i style="--c:#555"></i>Нет данных</span><span class="scale">NDVI −1 <b></b> 1</span>
+    <span>Вне границ — прозрачный фон</span>
+  </div>
+  <dl id="analysis-metrics" class="analysis-metrics"></dl>
+  <p class="note">Доля растительности и средний NDVI рассчитаны только по пригодным пикселям; покрытие данными — по всей исследуемой территории. Площадь в гектарах доступна для метрической UTM или равновеликой проекции и определяется по площади пикселей.</p>
+</div>
+<noscript><p>Для загрузки файлов и просмотра результатов включите JavaScript.</p></noscript>
+</section>
 <section id="method" class="method"><h2>Как спутник видит зелёный город?</h2>
 <article><h3>Sentinel-2</h3><p>Спутники программы Copernicus. Видимые и ближний инфракрасный каналы имеют разрешение 10 м.</p><div class="px"></div></article>
 <article><h3>NDVI</h3><p>Листва сильно отражает инфракрасный свет и поглощает красный.</p><p class="f">(B8 − B4) / (B8 + B4)</p></article>
 <article><h3>Растительность</h3><p>Пиксель считается зелёным, если его NDVI выше выбранного порога.</p><div class="px m"></div></article>
 <article><h3>Процент озеленения</h3><p>Зелёные пиксели делим на все пригодные пиксели внутри парка.</p><p class="f">зелень / площадь × 100</p></article></section>
 </main>
-<footer><h2>Зелёный каркас города</h2><p>Учебное исследование озеленения парков по данным Copernicus Sentinel-2.</p><a href="#about">О проекте</a><a href="#parks">Парки</a><a href="#stats">Сравнение</a><a href="#top">Наверх</a></footer>
-<script src="script.js"></script></body></html>
+<footer><h2>Зелёный каркас города</h2><p>Учебное исследование озеленения парков по данным Copernicus Sentinel-2.</p><a href="#about">О проекте</a><a href="#parks">Парки</a><a href="#stats">Сравнение</a><a href="#analysis">Свой снимок</a><a href="#top">Наверх</a></footer>
+<script src="threshold.js"></script><script src="script.js"></script><script src="analysis.js"></script></body></html>

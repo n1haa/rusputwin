@@ -64,12 +64,23 @@ def _save_png(path: Path, pixels: NDArray[np.uint8], inside: NDArray[np.bool_]) 
 
 
 def export_images(
-    folder: Path, park: ParkInputs, ndvi: NDArray[np.float32], mask: NDArray[np.uint8]
+    folder: Path,
+    park: ParkInputs,
+    ndvi: NDArray[np.float32],
+    mask: NDArray[np.uint8],
+    *,
+    include_rgb: bool = True,
 ) -> None:
-    """Сохранить RGB, NDVI и маску одинакового размера."""
-    _save_png(folder / "rgb.png", color_rgb(park), park.inside)
+    """Сохранить NDVI, маску и, при наличии каналов, RGB одинакового размера."""
+    if include_rgb:
+        _save_png(folder / "rgb.png", color_rgb(park), park.inside)
     _save_png(folder / "ndvi.png", _color_ndvi(ndvi, park.inside), park.inside)
-    _save_png(folder / "mask.png", color_mask(mask, park.inside), park.inside)
+    export_mask_png(folder / "mask.png", mask, park.inside)
+
+
+def export_mask_png(path: Path, mask: NDArray[np.uint8], inside: NDArray[np.bool_]) -> None:
+    """Сохранить PNG маски с общей палитрой и прозрачностью контура."""
+    _save_png(path, color_mask(mask, inside), inside)
 
 
 def export_comparison(folder: Path, park: ParkInputs, masks: list[NDArray[np.uint8]]) -> None:

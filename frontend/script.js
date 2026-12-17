@@ -1,10 +1,29 @@
 const $=s=>document.querySelector(s);
 const fmt=v=>v==null?'Нет данных':new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(v);
+const thresholdFormat = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 6 });
 const M=[['area_ha','Площадь парка, га'],['green_ha','Растительность, га'],['other_ha','Прочая поверхность, га'],['missing_ha','Пропуски, га'],['green_pct','Озеленение, %'],['mean_ndvi','Средний NDVI'],['coverage_pct','Покрытие данными, %']];
 const V=[['rgb','Снимок Sentinel-2'],['ndvi','Карта NDVI'],['mask','Маска растительности']];
 const demo = new URLSearchParams(location.search).get('demo') === '1';
-const statisticsFile = demo ? 'data/parks.demo.json' : 'data/parks.json';
+const statisticsFile = demo ? 'data/parks.demo.json' : 'api/parks';
 let parks=[];
+const openAnalysisOnLoad = location.hash === '#analysis';
+const parkRecalculation = $('#park-recalculation');
+const parkVariants = new Map();
+const parkSelectors = [$('#city'), $('#park'), ...document.querySelectorAll('[data-city]')];
+const setParkThreshold = bindNdviRecalculation(parkRecalculation, async threshold => {
+  const id = $('#park').value;
+  const { data, mask } = await requestNdviRecalculation(`/api/parks/${encodeURIComponent(id)}`, threshold);
+  if (data.id !== id || !M.every(([key]) => data[key] === null || Number.isFinite(data[key]))) {
+    throw new Error('Сервер вернул неполные показатели парка.');
+  }
+  parkVariants.set(id, data);
+  const figure = $('#views [data-k="mask"]');
+  mask.alt = figure.querySelector('img').alt;
+  figure.querySelector('img').replaceWith(mask);
+  figure.classList.remove('fail');
+  renderParkMetrics(data);
+  if (['rgb', 'ndvi'].includes($('#views').dataset.v)) $('#tabs [data-v="mask"]').click();
+}, busy => { for (const selector of parkSelectors) selector.disabled = busy; });
 
 if (demo) {
   $('#demo-notice').hidden = false;
@@ -12,23 +31,29 @@ if (demo) {
   $('#data-mode').textContent = 'Перейти к реальным данным';
   $('#tabs').hidden = true;
   $('#views').hidden = true;
-  document.querySelectorAll('.legend span:not(#meta)').forEach(item => { item.hidden = true; });
+  document.querySelectorAll('#parks .legend span:not(#meta)').forEach(item => { item.hidden = true; });
 }
 
 function show(id){
   const p=parks.find(x=>x.id===id);
+  const current=parkVariants.get(id)??p;
   $('#city').value=p.city;
   $('#park').replaceChildren(...parks.filter(x=>x.city===p.city).map(x=>new Option(x.name,x.id)));
   $('#park').value=id;
+  setParkThreshold(current.threshold??0.3);
   if (!demo) {
-    $('#views').innerHTML=V.map(([k,t])=>`<figure data-k="${k}"><img src="images/${id}/${k}.png" alt="${t}: ${p.name}" onerror="this.parentNode.classList.add('fail')"><figcaption>${t}</figcaption></figure>`).join('');
+    $('#views').innerHTML=V.map(([k,t])=>`<figure data-k="${k}"><img src="${current.images?.[k]??`images/${id}/${k}.png`}" alt="${t}: ${p.name}" onerror="this.parentNode.classList.add('fail')"><figcaption>${t}</figcaption></figure>`).join('');
   }
-  $('#meta').textContent=`Дата съёмки: ${p.date??'не указана'}. Порог NDVI: ${fmt(p.threshold)}`;
+  renderParkMetrics(current);
+  document.querySelectorAll('tbody tr').forEach(r=>r.classList.toggle('on',r.dataset.id===id));
+}
+
+function renderParkMetrics(p){
+  $('#meta').textContent=`Дата съёмки: ${p.date??'не указана'}. Порог NDVI: ${thresholdFormat.format(p.threshold)}`;
   $('#metrics').innerHTML=M.map(([k,t])=>`<div><dd>${fmt(p[k])}</dd><dt>${t}</dt></div>`).join('');
   const c=p.comparison;
   $('#compare').hidden=!c;
   if(c)$('#compare').innerHTML=`<h3>NDVI и Dynamic World</h3><p>NDVI: ${fmt(c.ndvi_common_pct)} %. Dynamic World: ${fmt(c.dw_pct)} %. Разница: ${fmt(c.delta_pp)} п. п. Общая территория: ${fmt(c.common_pct)} %. Дата Dynamic World: ${c.date}.</p>`;
-  document.querySelectorAll('tbody tr').forEach(r=>r.classList.toggle('on',r.dataset.id===id));
 }
 
 function overview(){
@@ -52,16 +77,24 @@ async function load(){
   $('#status').textContent='Загружаем данные…';
   $('#retry').hidden = true;
   try{
-    const r=await fetch(statisticsFile);
+    let r=await fetch(statisticsFile,{cache:'no-store'});
+    const parkApiAvailable = !demo && r.ok;
+    // Сохраняем совместимость с прежним запуском через статический сервер.
+    if(!demo&&r.status===404)r=await fetch('data/parks.json',{cache:'no-store'});
     if(!r.ok)throw Error('HTTP '+r.status);
     const d=await r.json();
     if(!Array.isArray(d)||!d.length||new Set(d.map(p=>p.id)).size!==d.length)throw Error('нужен непустой массив с уникальными id');
     parks=d;
     $('#city').replaceChildren(...[...new Set(d.map(p=>p.city))].map(c=>new Option(c)));
     overview();show(d[0].id);
+    parkRecalculation.hidden = !parkApiAvailable;
     $('#app').hidden=false;
     $('#stats').hidden=false;
     $('#status').textContent='';
+    // Асинхронно загруженные парки и сравнение меняют высоту страницы выше формы.
+    if(openAnalysisOnLoad && location.hash === '#analysis') {
+      $('#analysis').scrollIntoView({behavior:'instant'});
+    }
   }catch(e){
     $('#status').textContent = `Не удалось загрузить ${statisticsFile} (${e.message}). Если вы открыли файл напрямую, запустите сайт через локальный сервер.`;
     $('#retry').hidden = false;

@@ -8,7 +8,7 @@ import csv
 import hashlib
 import json
 import re
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BANDS = ("B04", "B08")
 
 
-@lru_cache(maxsize=None)
+@cache
 def sha256(path):
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -68,8 +68,10 @@ def export_scene(row):
         require(timestamp[:8] == row["date"].replace("-", ""), "Band date mismatch")
         require(timestamp == sid.split("_")[2], "Band/product timestamp mismatch")
         timestamps.add(timestamp)
-        require(path.relative_to(source_dir).with_suffix("").as_posix() in references,
-                "Band is not listed in product metadata")
+        require(
+            path.relative_to(source_dir).with_suffix("").as_posix() in references,
+            "Band is not listed in product metadata",
+        )
         paths[band] = path
     require(len(timestamps) == 1, "Band timestamps differ")
     require(paths["B04"].parents[2] == paths["B08"].parents[2], "Granules differ")
@@ -81,13 +83,21 @@ def export_scene(row):
     destination = ROOT / "data/native_dn" / pid / sid
     destination.mkdir(parents=True, exist_ok=True)
     report = {
-        "park_id": pid, "scene_id": sid, "date": row["date"], "tile_id": tile,
-        "product_start_time": acquired_at, "tile_sensing_time": sensing_time,
-        "representation": "original_L2A_DN", "resolution_m": 10,
-        "calibration_applied": False, "resampling": "none",
-        "brightness_stretch": False, "color_palette": False,
+        "park_id": pid,
+        "scene_id": sid,
+        "date": row["date"],
+        "tile_id": tile,
+        "product_start_time": acquired_at,
+        "tile_sensing_time": sensing_time,
+        "representation": "original_L2A_DN",
+        "resolution_m": 10,
+        "calibration_applied": False,
+        "resampling": "none",
+        "brightness_stretch": False,
+        "color_palette": False,
         "crop": "rectangular pixel-aligned window; outside-park values preserved",
-        "mask_applied": False, "bands": {},
+        "mask_applied": False,
+        "bands": {},
         "product_metadata_sha256": sha256(product_xml),
         "tile_metadata_sha256": sha256(tile_xml),
         "boundary_sha256": sha256(boundary_path),
@@ -97,36 +107,68 @@ def export_scene(row):
         require(box(*reference.bounds).covers(shape(projected)), "Incomplete park coverage")
         window = geometry_window(reference, [projected])
         transform = reference.window_transform(window)
-        report["source_window"] = {key: int(getattr(window, key)) for key in
-                                   ("col_off", "row_off", "width", "height")}
+        report["source_window"] = {
+            key: int(getattr(window, key)) for key in ("col_off", "row_off", "width", "height")
+        }
         report["crs"] = reference.crs.to_string()
         report["transform"] = list(transform)[:6]
         for band, path in paths.items():
             with rasterio.open(path) as source:
-                require(source.res == (10, 10) and source.crs.is_projected and
-                        source.crs.linear_units == "metre", "Expected 10 metre pixels")
-                require((source.crs, source.transform, source.shape) ==
-                        (reference.crs, reference.transform, reference.shape), "Grids differ")
+                require(
+                    source.res == (10, 10)
+                    and source.crs.is_projected
+                    and source.crs.linear_units == "metre",
+                    "Expected 10 metre pixels",
+                )
+                require(
+                    (source.crs, source.transform, source.shape)
+                    == (reference.crs, reference.transform, reference.shape),
+                    "Grids differ",
+                )
                 require(source.count == 1 and source.dtypes == ("uint16",), "Expected UInt16")
-                require(source.scales == (1.0,) and source.offsets == (0.0,),
-                        "Unexpected implicit raster scaling")
+                require(
+                    source.scales == (1.0,) and source.offsets == (0.0,),
+                    "Unexpected implicit raster scaling",
+                )
                 data = source.read(1, window=window, masked=False)
                 output = destination / f"{pid}_{band}_10m_DN.tif"
-                with rasterio.open(output, "w", driver="GTiff", width=data.shape[1],
-                                   height=data.shape[0], count=1, dtype=data.dtype,
-                                   crs=source.crs, transform=transform, nodata=source.nodata,
-                                   compress="deflate") as target:
+                with rasterio.open(
+                    output,
+                    "w",
+                    driver="GTiff",
+                    width=data.shape[1],
+                    height=data.shape[0],
+                    count=1,
+                    dtype=data.dtype,
+                    crs=source.crs,
+                    transform=transform,
+                    nodata=source.nodata,
+                    compress="deflate",
+                ) as target:
                     target.write(data, 1)
                     target.set_band_description(1, f"{band} original L2A DN")
-                    target.update_tags(park_id=pid, scene_id=sid, date=row["date"],
-                                       tile_id=tile, band=band, spectral_representation="dn",
-                                       calibration_applied="false", resampling="none")
+                    target.update_tags(
+                        park_id=pid,
+                        scene_id=sid,
+                        date=row["date"],
+                        tile_id=tile,
+                        band=band,
+                        spectral_representation="dn",
+                        calibration_applied="false",
+                        resampling="none",
+                    )
                 with rasterio.open(output) as saved:
                     require(np.array_equal(saved.read(1), data), "DN values changed")
-                    require(saved.dtypes == source.dtypes and saved.nodata == source.nodata,
-                            "Data type or NoData changed")
-                    require(saved.transform == transform and saved.crs == source.crs and
-                            saved.res == (10, 10), "Output grid changed")
+                    require(
+                        saved.dtypes == source.dtypes and saved.nodata == source.nodata,
+                        "Data type or NoData changed",
+                    )
+                    require(
+                        saved.transform == transform
+                        and saved.crs == source.crs
+                        and saved.res == (10, 10),
+                        "Output grid changed",
+                    )
                     require(saved.scales == (1.0,) and saved.offsets == (0.0,), "Scaling added")
                     try:
                         saved.colormap(1)
@@ -135,14 +177,19 @@ def export_scene(row):
                     else:
                         raise ValueError("Unexpected color palette")
                 report["bands"][band] = {
-                    "source": path.relative_to(ROOT).as_posix(), "source_sha256": sha256(path),
-                    "output": output.relative_to(ROOT).as_posix(), "output_sha256": sha256(output),
-                    "dtype": str(data.dtype), "source_nodata": source.nodata,
-                    "min_dn": int(data.min()), "max_dn": int(data.max()),
+                    "source": path.relative_to(ROOT).as_posix(),
+                    "source_sha256": sha256(path),
+                    "output": output.relative_to(ROOT).as_posix(),
+                    "output_sha256": sha256(output),
+                    "dtype": str(data.dtype),
+                    "source_nodata": source.nodata,
+                    "min_dn": int(data.min()),
+                    "max_dn": int(data.max()),
                     "exact_pixel_equality": True,
                 }
     (destination / f"{pid}_DN_metadata.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     print(f"{pid}: {row['date']} T{tile}, B04/B08 10 m UInt16, exact DN equality verified")
 
 
@@ -151,8 +198,10 @@ def main():
         rows = [row for row in csv.DictReader(handle) if row["status"] == "selected"]
     with (ROOT / "data/parks.csv").open(encoding="utf-8-sig", newline="") as handle:
         ids = {row["id"] for row in csv.DictReader(handle)}
-    require(len(rows) == len(ids) == 6 and {r["park_id"] for r in rows} == ids,
-            "Expected six selected park/scene pairs")
+    require(
+        len(rows) == len(ids) == 6 and {r["park_id"] for r in rows} == ids,
+        "Expected six selected park/scene pairs",
+    )
     for row in rows:
         export_scene(row)
 

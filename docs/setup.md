@@ -67,7 +67,17 @@ python -m ruff format --check .
 
 Если `pip` пытается собирать Rasterio, Shapely или PyProj из исходников, проверьте версию и архитектуру Python и обновите pip. Команда `python -m pip install --only-binary=:all: -r requirements-dev.txt` покажет, для какой зависимости на этой платформе отсутствует подходящая готовая сборка. Проверки CI предусматривают Linux, Windows и macOS.
 
-## 4. Откройте стартовую страницу или ноутбуки
+## 4. Откройте сайт или ноутбуки
+
+Сайт и backend FastAPI запускаются вместе:
+
+```sh
+python -m uvicorn rusputwin.backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Откройте [сайт](http://localhost:8000/), [проверку сервера](http://localhost:8000/api/health) или [Swagger](http://localhost:8000/docs). В Swagger можно также проверить загрузку пользовательских GeoTIFF. Для запуска без активации окружения замените `python` на `.venv/bin/python` (macOS, Linux) или `.\.venv\Scripts\python.exe` (Windows PowerShell). Если порт занят, задайте другой, например `--port 8001`, и используйте его в адресе. [Инструкция по сайту](site.md) · [Контракт API](api.md).
+
+Ранее созданная стартовая страница Streamlit и ноутбуки остаются доступны:
 
 ```sh
 python -m streamlit run app/main.py

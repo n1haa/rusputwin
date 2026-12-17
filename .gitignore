@@ -74,3 +74,21 @@ Desktop.ini
 !/results/figures/preprocessing/
 /results/figures/preprocessing/*
 !/results/figures/preprocessing/demo_pipeline.png
+
+# Изолированные пользовательские анализы API
+/data/user_analyses/
+/data/park_recalculations/
+
+# Опубликованные NDVI и контуры шести парков для пересчёта на сайте
+!/results/kr_chistyakov/ndvi.tif
+!/results/kr_chistyakov/park.tif
+!/results/kr_krasnodar/ndvi.tif
+!/results/kr_krasnodar/park.tif
+!/results/kr_sun/ndvi.tif
+!/results/kr_sun/park.tif
+!/results/ros_druzhba/ndvi.tif
+!/results/ros_druzhba/park.tif
+!/results/ros_ostrovsky/ndvi.tif
+!/results/ros_ostrovsky/park.tif
+!/results/ros_revolution/ndvi.tif
+!/results/ros_revolution/park.tif

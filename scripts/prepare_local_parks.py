@@ -9,8 +9,8 @@ import csv
 import hashlib
 import json
 import sys
-from datetime import datetime, timezone
-from functools import lru_cache
+from datetime import UTC, datetime
+from functools import cache
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -25,19 +25,30 @@ from shapely.geometry import mapping, shape
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from check_local_scenes import EXPECTED_IDS, check_park
-from rusputwin.features.ndvi import calculate_ndvi
-from rusputwin.preprocessing.cloud_mask import create_scl_masks, create_valid_mask
-from rusputwin.preprocessing.loader import Grid, Raster
-from rusputwin.preprocessing.quality import calculate_quality_metrics
-from rusputwin.preprocessing.raster_io import save_mask, save_metadata, save_processed_image
-from rusputwin.preprocessing.reflectance import convert_to_reflectance, resolve_calibration
-from rusputwin.preprocessing.stacking import FEATURE_ORDER, RGB_ORDER, stack_bands
-from rusputwin.preprocessing.visualization import create_ndvi_preview, create_rgb_preview
-from rusputwin.utils.config import BANDS, load_config
+from check_local_scenes import EXPECTED_IDS, check_park  # noqa: E402
+
+from rusputwin.features.ndvi import calculate_ndvi  # noqa: E402
+from rusputwin.preprocessing.cloud_mask import create_scl_masks, create_valid_mask  # noqa: E402
+from rusputwin.preprocessing.loader import Grid, Raster  # noqa: E402
+from rusputwin.preprocessing.quality import calculate_quality_metrics  # noqa: E402
+from rusputwin.preprocessing.raster_io import (  # noqa: E402
+    save_mask,
+    save_metadata,
+    save_processed_image,
+)
+from rusputwin.preprocessing.reflectance import (  # noqa: E402
+    convert_to_reflectance,
+    resolve_calibration,
+)
+from rusputwin.preprocessing.stacking import FEATURE_ORDER, RGB_ORDER, stack_bands  # noqa: E402
+from rusputwin.preprocessing.visualization import (  # noqa: E402
+    create_ndvi_preview,
+    create_rgb_preview,
+)
+from rusputwin.utils.config import BANDS, load_config  # noqa: E402
 
 
-@lru_cache(maxsize=None)
+@cache
 def sha256(path):
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -65,10 +76,7 @@ def native_metadata(path):
         if name[1:].isdigit():
             name = f"B{int(name[1:]):02d}"
         physical[element.attrib["bandId"]] = name
-    offsets = {
-        physical[e.attrib["band_id"]]: float(e.text)
-        for e in elements("BOA_ADD_OFFSET")
-    }
+    offsets = {physical[e.attrib["band_id"]]: float(e.text) for e in elements("BOA_ADD_OFFSET")}
     if not set(BANDS).issubset(offsets):
         raise ValueError(f"{path}: missing native BOA offsets")
     return {
@@ -104,38 +112,66 @@ def prepare_park(row, settings):
             raise ValueError("Expected the native 10 m B04 grid")
         projected = shape(transform_geom("EPSG:4326", reference.crs, geometry))
         window = geometry_window(reference, [mapping(projected)])
-        grid = Grid(reference.crs, reference.window_transform(window),
-                    int(window.width), int(window.height))
-        park = geometry_mask([mapping(projected)], grid.shape, grid.transform,
-                             invert=True, all_touched=settings.all_touched)
+        grid = Grid(
+            reference.crs, reference.window_transform(window), int(window.width), int(window.height)
+        )
+        park = geometry_mask(
+            [mapping(projected)],
+            grid.shape,
+            grid.transform,
+            invert=True,
+            all_touched=settings.all_touched,
+        )
         for name in BANDS:
             with rasterio.open(paths[name]) as source:
                 if (source.crs, source.transform, source.shape) != (
-                    reference.crs, reference.transform, reference.shape
+                    reference.crs,
+                    reference.transform,
+                    reference.shape,
                 ):
                     raise ValueError(f"{pid}: {name} must share the native B04 grid")
                 raw = source.read(1, window=window, masked=True)
                 data = raw.astype(np.float32).filled(np.nan)
-                raster = Raster(data, grid, source.dtypes[0], source.nodata,
-                                source.scales[0], source.offsets[0], source.tags(),
-                                source.descriptions)
+                raster = Raster(
+                    data,
+                    grid,
+                    source.dtypes[0],
+                    source.nodata,
+                    source.scales[0],
+                    source.offsets[0],
+                    source.tags(),
+                    source.descriptions,
+                )
                 plan = resolve_calibration(name, raster, native)
                 calibrated[name] = convert_to_reflectance(data, plan)
-                plans[name] = {"scale": plan.scale, "offset": plan.offset,
-                               "source": plan.source, "zero_is_nodata": plan.zero_is_nodata}
-        with rasterio.open(paths["SCL"]) as source:
-            with WarpedVRT(source, crs=reference.crs, transform=reference.transform,
-                           width=reference.width, height=reference.height,
-                           resampling=Resampling.nearest) as vrt:
-                scl = vrt.read(1, window=window)
+                plans[name] = {
+                    "scale": plan.scale,
+                    "offset": plan.offset,
+                    "source": plan.source,
+                    "zero_is_nodata": plan.zero_is_nodata,
+                }
+        with (
+            rasterio.open(paths["SCL"]) as source,
+            WarpedVRT(
+                source,
+                crs=reference.crs,
+                transform=reference.transform,
+                width=reference.width,
+                height=reference.height,
+                resampling=Resampling.nearest,
+            ) as vrt,
+        ):
+            scl = vrt.read(1, window=window)
 
     spectral_valid = np.logical_and.reduce([np.isfinite(calibrated[b]) for b in BANDS])
     scl_valid, reasons = create_scl_masks(scl, settings.cloud_mask.effective_classes)
-    ndvi, invalid_ndvi = calculate_ndvi(calibrated["B08"], calibrated["B04"],
-                                       park & spectral_valid, epsilon=settings.ndvi.epsilon)
+    ndvi, invalid_ndvi = calculate_ndvi(
+        calibrated["B08"], calibrated["B04"], park & spectral_valid, epsilon=settings.ndvi.epsilon
+    )
     valid = create_valid_mask(park, spectral_valid, scl_valid, ~invalid_ndvi)
     masks = {
-        "park_mask": park, "valid_mask": valid,
+        "park_mask": park,
+        "valid_mask": valid,
         "nodata_mask": park & (~spectral_valid | (scl == 0)),
         "spectral_nodata_mask": park & ~spectral_valid,
         "ndvi_invalid_mask": park & spectral_valid & invalid_ndvi,
@@ -147,9 +183,14 @@ def prepare_park(row, settings):
     rgb = np.stack([np.where(park, calibrated[name], np.nan) for name in RGB_ORDER])
     output = ROOT / "data/processed" / pid / native["scene_id"]
     figures = ROOT / "results/figures/preprocessing" / pid / native["scene_id"]
-    tags = {"park_id": pid, "scene_id": native["scene_id"], "date": checked["date"],
-            "source": "Copernicus Data Space / Sentinel-2 L2A native SAFE",
-            "spectral_representation": "reflectance", "synthetic": "false"}
+    tags = {
+        "park_id": pid,
+        "scene_id": native["scene_id"],
+        "date": checked["date"],
+        "source": "Copernicus Data Space / Sentinel-2 L2A native SAFE",
+        "spectral_representation": "reflectance",
+        "synthetic": "false",
+    }
     files = {}
 
     def save(name, data, descriptions, nodata=np.nan):
@@ -176,33 +217,58 @@ def prepare_park(row, settings):
     create_rgb_preview(rgb_preview, rgb, grid, label, geometry=projected)
     create_ndvi_preview(ndvi_preview, ndvi, label)
     provenance = {
-        name: {"path": path.relative_to(ROOT).as_posix(), "bytes": path.stat().st_size,
-               "sha256": sha256(path)}
+        name: {
+            "path": path.relative_to(ROOT).as_posix(),
+            "bytes": path.stat().st_size,
+            "sha256": sha256(path),
+        }
         for name, path in {**paths, "product_metadata": xml_path, "boundary": boundary_path}.items()
     }
     metadata = {
-        **tags, "synthetic": False, "city": row["city"], "park_name": row["name"],
-        "created_at": datetime.now(timezone.utc).isoformat(),
-        "native_radiometry": native, "applied_calibration": plans,
-        "crs": grid.crs.to_string(), "transform": list(grid.transform)[:6],
-        "width": grid.width, "height": grid.height, "resolution_m": 10,
-        "source_scl_resolution_m": 20, "scl_resampling": "nearest",
+        **tags,
+        "synthetic": False,
+        "city": row["city"],
+        "park_name": row["name"],
+        "created_at": datetime.now(UTC).isoformat(),
+        "native_radiometry": native,
+        "applied_calibration": plans,
+        "crs": grid.crs.to_string(),
+        "transform": list(grid.transform)[:6],
+        "width": grid.width,
+        "height": grid.height,
+        "resolution_m": 10,
+        "source_scl_resolution_m": 20,
+        "scl_resampling": "nearest",
         "all_touched": settings.all_touched,
         "excluded_scl_classes": list(settings.cloud_mask.effective_classes),
         "ndvi_epsilon": settings.ndvi.epsilon,
         "boundary_accuracy": checked["boundary_accuracy"],
-        "area_ha": checked["area_ha"], "quality": quality,
+        "area_ha": checked["area_ha"],
+        "quality": quality,
         "attribution": "Contains modified Copernicus Sentinel data (2026)",
         "source_files": provenance,
-        "files": {name: {"path": path.relative_to(ROOT).as_posix(),
-                          "bytes": path.stat().st_size, "sha256": sha256(path)}
-                  for name, path in files.items()},
+        "files": {
+            name: {
+                "path": path.relative_to(ROOT).as_posix(),
+                "bytes": path.stat().st_size,
+                "sha256": sha256(path),
+            }
+            for name, path in files.items()
+        },
         "previews": [p.relative_to(ROOT).as_posix() for p in (rgb_preview, ndvi_preview)],
     }
     save_metadata(output / f"{pid}_metadata.json", metadata)
-    print(json.dumps({"park_id": pid, "size": [grid.width, grid.height],
-                      "valid_percent": quality["valid_percentage"],
-                      "ndvi_mean": quality["ndvi_mean"], "quality": quality["status"]}))
+    print(
+        json.dumps(
+            {
+                "park_id": pid,
+                "size": [grid.width, grid.height],
+                "valid_percent": quality["valid_percentage"],
+                "ndvi_mean": quality["ndvi_mean"],
+                "quality": quality["status"],
+            }
+        )
+    )
 
 
 def main():
