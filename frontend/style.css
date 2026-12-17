@@ -43,7 +43,7 @@ footer{background:var(--night);color:var(--milk);padding:5rem 4vw}footer p{margi
 html{background:#182E22}body{background:none;color:#EEF5EF}
 .dark,.method,footer{background:none;color:#EEF5EF}
 .hero{background:url(images/hero.jpg) center/cover}
-.ph,.cities button+button{background:var(--img) center/cover,#3a6b4a40}
+.ph,.cities button+button{background:linear-gradient(#14291f66,#14291f66),var(--img) center/cover,#3a6b4a40}
 .totals strong{color:#EEF5EF}dt,label,footer p{color:#cfe2d3}option{background:#24452F;color:#EEF5EF}
 .track{background:#24452F}.track i{background:#6FA37C}tr.on{background:#6fa37c4d}
 .tabs{gap:.4rem}.tabs button{border-radius:16px}.tabs [aria-pressed=true]{background:#EEF5EF;color:#182E22}.btn{border-radius:16px}
