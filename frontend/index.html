@@ -13,10 +13,29 @@
 <main>
 <section id="about" class="about"><h2>Природа города в объективе спутника</h2>
 <div><p>Мы изучаем шесть парков Ростова-на-Дону и Краснодара по снимкам Sentinel-2. В QGIS выделяем границы, по индексу NDVI строим маску растительности и считаем долю зелени.</p></div>
-<figure class="ph a" style="--img:url(images/park.jpg)"></figure><figure class="ph b" style="--img:url(images/satellite.jpg)"></figure></section>
+<figure class="about-photo">
+  <img src="images/about-grove.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Аллея под кронами деревьев в Чистяковской роще">
+  <figcaption class="photo-credit">Чистяковская роща · <a href="https://commons.wikimedia.org/wiki/File:Чистяковская_роща_-_panoramio.jpg">Nikolay Sizonenko</a> · <a href="https://creativecommons.org/licenses/by/3.0/deed.ru">CC BY 3.0</a> · кадрировано</figcaption>
+</figure>
+<figure class="about-satellite">
+  <img src="images/about-sentinel.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Краснодар и изгибы реки Кубань на спутниковом снимке">
+  <figcaption class="photo-credit">Краснодар · обработанные данные Copernicus Sentinel-2 от 24 августа 2026</figcaption>
+</figure></section>
 <section id="cities" class="cities">
-<button data-city="Ростов-на-Дону" class="ph" style="--img:url(images/rostov.jpg)"><span>Ростов-на-Дону</span><small>Три парка</small></button>
-<button data-city="Краснодар" class="ph" style="--img:url(images/krasnodar.jpg)"><span>Краснодар</span><small>Три парка</small></button></section>
+<figure class="city-card">
+  <button type="button" data-city="Ростов-на-Дону">
+    <img src="images/city-rostov.webp" width="1200" height="1000" loading="lazy" decoding="async" alt="">
+    <span>Ростов-на-Дону</span><small>Три парка</small>
+  </button>
+  <figcaption class="photo-credit">Парк «Дружба» · <a href="https://commons.wikimedia.org/wiki/File:Парк_Дружба,_Ростов-на-Дону.jpg">Sofiya357</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ru">CC BY-SA 3.0</a> · кадрировано</figcaption>
+</figure>
+<figure class="city-card">
+  <button type="button" data-city="Краснодар">
+    <img src="images/city-krasnodar.webp" width="1000" height="1120" loading="lazy" decoding="async" alt="">
+    <span>Краснодар</span><small>Три парка</small>
+  </button>
+  <figcaption class="photo-credit">Парк «Краснодар» · <a href="https://commons.wikimedia.org/wiki/File:2024-04-10._Краснодар._Парк_Галицкого_DSC_9044.jpg">Андрей Бутко</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru">CC BY-SA 4.0</a> · кадрировано</figcaption>
+</figure></section>
 <section id="parks" class="dark"><h2>Анализ парков</h2>
 <p id="demo-notice" hidden>Демонстрационные данные</p>
 <p><a id="data-mode" href="?demo=1#parks">Открыть демо</a></p>
