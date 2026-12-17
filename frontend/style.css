@@ -3,92 +3,14 @@
 body{font:17px/1.6 'Golos Text',system-ui,sans-serif;background:var(--milk);color:var(--ink)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02}h1{font-size:clamp(3rem,9vw,8rem);text-transform:uppercase;overflow-wrap:anywhere}h2{font-size:clamp(2.4rem,5.5vw,5rem)}h3{font-size:1.9rem}
 a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
-.hero {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 0 4vw 5vh;
-  color: #fff;
-  background: linear-gradient(180deg, #10271a75, transparent 35%, #10271a8c), url(images/hero.webp) center / cover, var(--forest);
-}
-.hero-credit {
-  width: fit-content;
-  margin-top: 0.75rem;
-  padding: 0.25rem 0.65rem;
-  border-radius: 0.5rem;
-  background: #14291fe8;
-  font-size: 0.8rem;
-}
-.hero-credit a, .park-photo a, .photo-credit a {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:0 4vw 5vh;color:#fff;background:url(images/hero.jpg) center/cover,var(--forest)}
 nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #ffffff40}nav div{display:flex;flex-wrap:wrap;gap:1.6rem}.logo{font:1.4rem var(--serif)}
 .glass{max-width:62rem;padding:clamp(1.5rem,4vw,3.5rem);background:#14291Fb8;backdrop-filter:blur(10px)}.glass p{max-width:34rem;margin:1.5rem 0 2rem}
 .btn{display:inline-block;border:1px solid #fff;padding:.8rem 1.6rem;margin:0 .6rem .6rem 0}.btn.light{background:var(--milk);color:var(--night);border-color:var(--milk)}
 section{padding:clamp(4rem,10vw,9rem) 4vw}
 .about{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem}.about h2{grid-column:1/8}.about div{grid-column:9/13;align-self:end}
-.about figure {
-  min-width: 0;
-  align-self: start;
-  overflow: hidden;
-  background: var(--forest);
-}
-.about figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.about-photo { grid-column: 1/8; }
-.about-satellite { grid-column: 9/13; margin-top: 8rem; }
-.photo-credit {
-  padding: 0.6rem 1rem;
-  color: #cfe2d3;
-  font-size: 0.8rem;
-  overflow-wrap: anywhere;
-}
-.cities {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: 1.5rem;
-  padding: 0 4vw;
-}
-.city-card { min-width: 0; }
-.cities button {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
-  width: 100%;
-  min-height: 75vh;
-  overflow: hidden;
-  padding: 4vw;
-  background: var(--forest);
-  color: #fff;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.cities button img, .cities button::before {
-  position: absolute;
-  inset: 0;
-}
-.cities button img {
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.cities button::before {
-  z-index: -1;
-  content: "";
-  background: linear-gradient(transparent 35%, #14291fef);
-}
-.cities span { font: clamp(2.2rem, 5vw, 4.5rem)/1 var(--serif); }
+.ph{background:var(--img) center/cover,var(--sage)}.a{grid-column:1/8;aspect-ratio:4/3}.b{grid-column:9/13;aspect-ratio:3/4;margin-top:8rem!important}
+.cities{display:grid;grid-template-columns:7fr 5fr;padding:0}.cities button{border:0;min-height:75vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:4vw;color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:inset 0 -18rem 8rem -8rem #14291Fcc}.cities button+button{background-color:var(--forest)}.cities span{font:clamp(2.2rem,5vw,4.5rem)/1 var(--serif)}
 .dark{background:var(--night);color:var(--milk)}
 #data-mode {
   display: inline-block;
@@ -114,21 +36,23 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:2re
 .method{background:var(--mint);display:grid;grid-template-columns:1fr 1fr;gap:4rem 8vw}.method h2{grid-column:1/-1}.method article{border-top:1px solid var(--forest);padding-top:1.5rem}.f{font:clamp(1.6rem,3vw,2.6rem) var(--serif);margin-top:1.5rem}
 .px{height:6rem;margin-top:1.5rem;background:repeating-conic-gradient(#4f6b45 0 25%,#8a9a72 0 50%,#2f4a33 0 75%,#b7b3a0 0) 0 0/3rem 3rem}.px.m{background:repeating-conic-gradient(#3f7d3a 0 75%,#d6d6d2 0) 0 0/3rem 3rem}
 footer{background:var(--night);color:var(--milk);padding:5rem 4vw}footer p{margin:1rem 0 2rem;color:var(--sage)}footer a{margin-right:1.5rem}
-@media(max-width:800px){.about>*,.method article{grid-column:1/-1!important}.cities,.views,.method{grid-template-columns:1fr}.cities button{min-height:55vh}.about-satellite{margin-top:0}.tabs{margin-left:0}select{min-width:0;width:80vw}.row{grid-template-columns:1fr 5rem}.row span{grid-column:1/-1}}
+@media(max-width:800px){.about>*,.method article{grid-column:1/-1!important}.cities,.views,.method{grid-template-columns:1fr}.cities button{min-height:55vh}.b{margin-top:0!important}.tabs{margin-left:0}select{min-width:0;width:80vw}.row{grid-template-columns:1fr 5rem}.row span{grid-column:1/-1}}
 
 /* тёмная тема, растения, матовое стекло */
 :root{--night:#182E22;--forest:#24452F;--sage:#6FA37C;--ink:#EEF5EF;--milk:#EEF5EF}
 html{background:#182E22}body{background:none;color:#EEF5EF}
 .dark,.method,footer{background:none;color:#EEF5EF}
+.hero{background:url(images/hero.jpg) center/cover}
+.ph,.cities button+button{background:var(--img) center/cover,#3a6b4a40}
 .totals strong{color:#EEF5EF}dt,label,footer p{color:#cfe2d3}option{background:#24452F;color:#EEF5EF}
 .track{background:#24452F}.track i{background:#6FA37C}tr.on{background:#6fa37c4d}
 .tabs{gap:.4rem}.tabs button{border-radius:16px}.tabs [aria-pressed=true]{background:#EEF5EF;color:#182E22}.btn{border-radius:16px}
 
 :is(nav,.glass,.about h2,.about div,.about figure,.cities button,.controls,.views figure,.legend,dl div,#compare,.totals div,#bars,.scroll,.method article,footer){border:1px solid #eef5ef2e;border-radius:16px;box-shadow:0 8px 28px #0004;transition:transform .3s}
 :is(nav,.glass,.about h2,.about div,.controls,.views figure,.legend,dl div,#compare,.totals div,#bars,.scroll,.method article,footer){background:rgba(58,107,74,.25);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.hero nav, .hero .glass { background: #14291fbd; }
 :is(.about h2,.about div,.controls,.legend,dl div,#compare,.totals div,#bars,.method article){padding:1.4rem}
 nav{margin-top:1rem;padding:1rem 1.5rem}.views figure{overflow:hidden}.views{gap:1rem}.scroll{padding:.5rem 1rem}footer{margin:0 4vw 2rem}
+.cities{gap:1.5rem;padding:0 4vw}
 @media(hover:hover){:is(nav,.glass,.about h2,.about div,.about figure,.cities button,.controls,.views figure,.legend,dl div,#compare,.totals div,#bars,.scroll,.method article,footer):hover{transform:translateY(-4px);border-color:#eef5ef99}}
 
 .garden{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
@@ -139,53 +63,3 @@ nav{margin-top:1rem;padding:1rem 1.5rem}.views figure{overflow:hidden}.views{gap
 @keyframes sway{from{transform:rotate(calc(var(--a) * -1))}to{transform:rotate(var(--a))}}
 @media(max-width:800px){.pl.extra{display:none}.pl{width:calc(var(--w) * .85)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sw{animation:none}*{transition:none!important}}
-
-.controls {
-  align-items: center;
-}
-.controls label {
-  min-width: 0;
-}
-.controls select {
-  max-width: 100%;
-}
-.park-photo {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-width: 0;
-  max-width: 19rem;
-}
-.park-photo img {
-  display: block;
-  flex: none;
-  width: 7rem;
-  height: auto;
-  border-radius: 0.65rem;
-  background: var(--forest);
-}
-.park-photo figcaption {
-  font-size: 0.875rem;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-.park-photo small {
-  display: block;
-  margin-top: 0.2rem;
-  color: #cfe2d3;
-}
-
-@media (min-width: 1200px) {
-  .controls {
-    display: grid;
-    grid-template-columns: minmax(9rem, 0.8fr) minmax(15rem, 1.1fr) minmax(13rem, 1fr) auto;
-    gap: 1.25rem;
-  }
-  .controls select {
-    min-width: 0;
-    width: 100%;
-  }
-  .controls .tabs {
-    grid-column: 4;
-  }
-}
