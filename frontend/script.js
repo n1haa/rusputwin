@@ -4,6 +4,52 @@ const M=[['area_ha','Площадь парка, га'],['green_ha','Растит
 const V=[['rgb','Снимок Sentinel-2'],['ndvi','Карта NDVI'],['mask','Маска растительности']];
 const demo = new URLSearchParams(location.search).get('demo') === '1';
 const statisticsFile = demo ? 'data/parks.demo.json' : 'data/parks.json';
+const parkPhotos = {
+  ros_ostrovsky: {
+    caption: 'Аллея связистов',
+    alt: 'Клумбы и памятный камень среди деревьев парка Островского',
+    file: 'Парк_им._Н._Островского,_Ростов-на-Дону,_Аллея_связистов.jpg',
+    author: 'Nadiaa1995',
+    license: ['CC BY-SA 4.0', 'licenses/by-sa/4.0'],
+  },
+  ros_revolution: {
+    caption: 'Пруд в парке Революции',
+    alt: 'Лебеди и утки на пруду в парке Октябрьской Революции',
+    file: 'Rostov-na-Donu_Park_Revolucii.jpg',
+    author: 'Вадим Анохин',
+    license: ['CC BY-SA 3.0', 'licenses/by-sa/3.0'],
+  },
+  ros_druzhba: {
+    caption: 'Клумбы в парке «Дружба»',
+    alt: 'Цветники и фонарь на открытой площадке парка «Дружба»',
+    file: 'Park_of_friendship_Rostov_on_Don.jpg',
+    author: 'Vlad2000Plus',
+    license: ['CC BY-SA 2.5', 'licenses/by-sa/2.5'],
+  },
+  kr_chistyakov: {
+    caption: 'Аллея Чистяковской рощи',
+    alt: 'Дорожка под кронами деревьев в Чистяковской роще',
+    file: 'Чистяковская_роща_-_panoramio.jpg',
+    author: 'Nikolay Sizonenko',
+    license: ['CC BY 3.0', 'licenses/by/3.0'],
+  },
+  kr_sun: {
+    caption: 'У воды на Солнечном острове',
+    alt: 'Зелёные берега водоёма у парка «Солнечный остров»',
+    file: 'The_Sunny_island_Park_-_panoramio.jpg',
+    author: 'Alexey Komarov',
+    license: ['CC BY 3.0', 'licenses/by/3.0'],
+  },
+  kr_krasnodar: {
+    caption: 'Панорама парка «Краснодар»',
+    alt: 'Вид сверху на дорожки и сады парка «Краснодар» рядом со стадионом',
+    file: 'Парк_Краснодар_(Парк_Галицкого).jpg',
+    author: 'Olegator1984',
+    license: ['CC0 1.0', 'publicdomain/zero/1.0'],
+  },
+};
+const parkPhoto = $('#park-photo');
+const parkPhotoImage = parkPhoto.querySelector('img');
 let parks=[];
 
 if (demo) {
@@ -15,11 +61,28 @@ if (demo) {
   document.querySelectorAll('.legend span:not(#meta)').forEach(item => { item.hidden = true; });
 }
 
+function showParkPhoto(id) {
+  parkPhoto.hidden = !Object.hasOwn(parkPhotos, id);
+  if (parkPhoto.hidden) return;
+
+  const photo = parkPhotos[id];
+  const source = $('#park-photo-source');
+  const license = $('#park-photo-license');
+  parkPhotoImage.alt = photo.alt;
+  parkPhotoImage.src = `images/${id}/photo.webp`;
+  $('#park-photo-caption').textContent = photo.caption;
+  source.textContent = photo.author;
+  source.href = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.file)}`;
+  license.textContent = photo.license[0];
+  license.href = `https://creativecommons.org/${photo.license[1]}/deed.ru`;
+}
+
 function show(id){
   const p=parks.find(x=>x.id===id);
   $('#city').value=p.city;
   $('#park').replaceChildren(...parks.filter(x=>x.city===p.city).map(x=>new Option(x.name,x.id)));
   $('#park').value=id;
+  showParkPhoto(id);
   if (!demo) {
     $('#views').innerHTML=V.map(([k,t])=>`<figure data-k="${k}"><img src="images/${id}/${k}.png" alt="${t}: ${p.name}" onerror="this.parentNode.classList.add('fail')"><figcaption>${t}</figcaption></figure>`).join('');
   }

@@ -1,11 +1,15 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Зелёный каркас города</title>
+<link rel="preload" as="image" href="images/hero.webp">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500&family=Oranienbaum&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
 <header class="hero" id="top">
 <nav><a href="#top" class="logo">Зелёный каркас</a><div><a href="#about">О проекте</a><a href="#cities">Города</a><a href="#parks">Парки</a><a href="#stats">Сравнение</a><a href="#method">Метод</a></div></nav>
+<div>
 <div class="glass"><h1>Зелёный каркас города</h1><p>Исследование и анализ озеленения городских парков на основе спутниковых данных.</p>
-<a class="btn light" href="#parks">Исследовать парки</a><a class="btn" href="#about">О проекте</a></div></header>
+<a class="btn light" href="#parks">Исследовать парки</a><a class="btn" href="#about">О проекте</a></div>
+<p class="hero-credit">Парк «Краснодар» · <a href="https://commons.wikimedia.org/wiki/File:2024-06-07._Краснодар_IMG_20240607_185506.jpg">Андрей Бутко</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru">CC BY-SA 4.0</a> · кадрировано</p>
+</div></header>
 <main>
 <section id="about" class="about"><h2>Природа города в объективе спутника</h2>
 <div><p>Мы изучаем шесть парков Ростова-на-Дону и Краснодара по снимкам Sentinel-2. В QGIS выделяем границы, по индексу NDVI строим маску растительности и считаем долю зелени.</p></div>
@@ -20,6 +24,13 @@
 <button id="retry" type="button" hidden>Повторить загрузку</button>
 <div id="app" hidden>
 <div class="controls"><label>Город<select id="city"></select></label><label>Парк<select id="park"></select></label>
+<figure class="park-photo" id="park-photo" hidden>
+  <img alt="" width="480" height="320" loading="lazy" decoding="async">
+  <figcaption>
+    <span id="park-photo-caption"></span>
+    <small><a id="park-photo-source"></a> · <a id="park-photo-license"></a> · кадрировано</small>
+  </figcaption>
+</figure>
 <div class="tabs" id="tabs"><button data-v="all" aria-pressed="true">Все три</button><button data-v="rgb">Снимок</button><button data-v="ndvi">NDVI</button><button data-v="mask">Маска</button></div></div>
 <div id="views" class="views" data-v="all"></div>
 <div class="legend"><span><i style="--c:#3f7d3a"></i>Растительность</span><span><i style="--c:#d6d6d2"></i>Прочая поверхность</span><span><i style="--c:#666"></i>Нет данных</span><span class="scale">NDVI −1 <b></b> 1</span><span id="meta"></span></div>

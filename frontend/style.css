@@ -3,7 +3,28 @@
 body{font:17px/1.6 'Golos Text',system-ui,sans-serif;background:var(--milk);color:var(--ink)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02}h1{font-size:clamp(3rem,9vw,8rem);text-transform:uppercase;overflow-wrap:anywhere}h2{font-size:clamp(2.4rem,5.5vw,5rem)}h3{font-size:1.9rem}
 a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:0 4vw 5vh;color:#fff;background:url(images/hero.jpg) center/cover,var(--forest)}
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0 4vw 5vh;
+  color: #fff;
+  background: linear-gradient(180deg, #10271a75, transparent 35%, #10271a8c), url(images/hero.webp) center / cover, var(--forest);
+}
+.hero-credit {
+  width: fit-content;
+  margin-top: 0.75rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.5rem;
+  background: #14291fe8;
+  font-size: 0.8rem;
+}
+.hero-credit a, .park-photo a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #ffffff40}nav div{display:flex;flex-wrap:wrap;gap:1.6rem}.logo{font:1.4rem var(--serif)}
 .glass{max-width:62rem;padding:clamp(1.5rem,4vw,3.5rem);background:#14291Fb8;backdrop-filter:blur(10px)}.glass p{max-width:34rem;margin:1.5rem 0 2rem}
 .btn{display:inline-block;border:1px solid #fff;padding:.8rem 1.6rem;margin:0 .6rem .6rem 0}.btn.light{background:var(--milk);color:var(--night);border-color:var(--milk)}
@@ -42,7 +63,6 @@ footer{background:var(--night);color:var(--milk);padding:5rem 4vw}footer p{margi
 :root{--night:#182E22;--forest:#24452F;--sage:#6FA37C;--ink:#EEF5EF;--milk:#EEF5EF}
 html{background:#182E22}body{background:none;color:#EEF5EF}
 .dark,.method,footer{background:none;color:#EEF5EF}
-.hero{background:url(images/hero.jpg) center/cover}
 .ph,.cities button+button{background:var(--img) center/cover,#3a6b4a40}
 .totals strong{color:#EEF5EF}dt,label,footer p{color:#cfe2d3}option{background:#24452F;color:#EEF5EF}
 .track{background:#24452F}.track i{background:#6FA37C}tr.on{background:#6fa37c4d}
@@ -50,6 +70,7 @@ html{background:#182E22}body{background:none;color:#EEF5EF}
 
 :is(nav,.glass,.about h2,.about div,.about figure,.cities button,.controls,.views figure,.legend,dl div,#compare,.totals div,#bars,.scroll,.method article,footer){border:1px solid #eef5ef2e;border-radius:16px;box-shadow:0 8px 28px #0004;transition:transform .3s}
 :is(nav,.glass,.about h2,.about div,.controls,.views figure,.legend,dl div,#compare,.totals div,#bars,.scroll,.method article,footer){background:rgba(58,107,74,.25);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hero nav, .hero .glass { background: #14291fbd; }
 :is(.about h2,.about div,.controls,.legend,dl div,#compare,.totals div,#bars,.method article){padding:1.4rem}
 nav{margin-top:1rem;padding:1rem 1.5rem}.views figure{overflow:hidden}.views{gap:1rem}.scroll{padding:.5rem 1rem}footer{margin:0 4vw 2rem}
 .cities{gap:1.5rem;padding:0 4vw}
@@ -63,3 +84,53 @@ nav{margin-top:1rem;padding:1rem 1.5rem}.views figure{overflow:hidden}.views{gap
 @keyframes sway{from{transform:rotate(calc(var(--a) * -1))}to{transform:rotate(var(--a))}}
 @media(max-width:800px){.pl.extra{display:none}.pl{width:calc(var(--w) * .85)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sw{animation:none}*{transition:none!important}}
+
+.controls {
+  align-items: center;
+}
+.controls label {
+  min-width: 0;
+}
+.controls select {
+  max-width: 100%;
+}
+.park-photo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  max-width: 19rem;
+}
+.park-photo img {
+  display: block;
+  flex: none;
+  width: 7rem;
+  height: auto;
+  border-radius: 0.65rem;
+  background: var(--forest);
+}
+.park-photo figcaption {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.park-photo small {
+  display: block;
+  margin-top: 0.2rem;
+  color: #cfe2d3;
+}
+
+@media (min-width: 1200px) {
+  .controls {
+    display: grid;
+    grid-template-columns: minmax(9rem, 0.8fr) minmax(15rem, 1.1fr) minmax(13rem, 1fr) auto;
+    gap: 1.25rem;
+  }
+  .controls select {
+    min-width: 0;
+    width: 100%;
+  }
+  .controls .tabs {
+    grid-column: 4;
+  }
+}
