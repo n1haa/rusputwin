@@ -1,0 +1,46 @@
+{
+  "id": "kr_chistyakov",
+  "tile": "37TDK",
+  "date": "2026-08-24",
+  "directory": "data/aligned/2026-08-24/parks/kr_chistyakov",
+  "reference_window_col_row_width_height": [
+    9868,
+    996,
+    147,
+    132
+  ],
+  "origin_xy": [
+    498640.0,
+    4990080.0
+  ],
+  "pixel_size_xy": [
+    10,
+    -10
+  ],
+  "geotransform": [
+    498640.0,
+    10,
+    0,
+    4990080.0,
+    0,
+    -10
+  ],
+  "width": 147,
+  "height": 132,
+  "all_five_grids_identical": true,
+  "integer_offset_from_native_B04": [
+    9868,
+    996
+  ],
+  "buffer_covered": true,
+  "park_pixels": 4626,
+  "nodata_pixels_inside_park": {
+    "B04": 0,
+    "B02": 0,
+    "B03": 0,
+    "B08": 0,
+    "SCL": 0
+  },
+  "spectral_DN_unchanged": true,
+  "geometry_sha256": "6510667ace7f726ecae3b2b33cf3eebbd6f874a52a14963568b841d3cdeabbd6"
+}

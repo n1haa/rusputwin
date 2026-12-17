@@ -114,9 +114,10 @@ python -m rusputwin.preprocessing.cli run --synthetic
 
 ## NDVI и маски для сайта
 
-После подготовки реестров парков и сцен проверьте входные файлы и запустите расчёт.
+В экспорте QGIS лежат входные GeoTIFF для шести парков за 24 августа 2026 года. Проверьте их сетки и контуры, затем запустите расчёт. [Отчёт о приёмке](docs/qgis_project.md#приёмка-экспорта-в-ветке-alfa)
 
 ```sh
+python scripts/verify_qgis_export.py
 python scripts/process.py --check-inputs
 python scripts/process.py --compare-thresholds
 python scripts/process.py --threshold 0.3
@@ -138,7 +139,7 @@ python3 -m http.server 8000 --directory frontend
 
 [Открыть демо](http://localhost:8000/?demo=1#parks) со статистикой шести парков. Демо читает `frontend/data/parks.demo.json`, который уже есть в Git. Чтобы пересчитать его, запустите `python scripts/run_analytics.py --demo`.
 
-[Открыть сайт с реальными данными](http://localhost:8000/) после подготовки `frontend/data/parks.json` и снимков `frontend/images/<id>/{rgb,ndvi,mask}.png`. Команда `python scripts/process.py` выгружает их в эти же каталоги.
+[Открыть сайт с реальными данными](http://localhost:8000/) для шести парков за 24 августа 2026 года. Команда `python scripts/process.py` пересчитывает `frontend/data/parks.json` и снимки `frontend/images/<id>/{rgb,ndvi,mask}.png`.
 
 ## Командная разработка
 

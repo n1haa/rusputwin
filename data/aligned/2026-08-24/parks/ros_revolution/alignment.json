@@ -1,0 +1,46 @@
+{
+  "id": "ros_revolution",
+  "tile": "37TEN",
+  "date": "2026-08-24",
+  "directory": "data/aligned/2026-08-24/parks/ros_revolution",
+  "reference_window_col_row_width_height": [
+    5588,
+    6855,
+    110,
+    102
+  ],
+  "origin_xy": [
+    555860.0,
+    5231490.0
+  ],
+  "pixel_size_xy": [
+    10,
+    -10
+  ],
+  "geotransform": [
+    555860.0,
+    10,
+    0,
+    5231490.0,
+    0,
+    -10
+  ],
+  "width": 110,
+  "height": 102,
+  "all_five_grids_identical": true,
+  "integer_offset_from_native_B04": [
+    5588,
+    6855
+  ],
+  "buffer_covered": true,
+  "park_pixels": 1964,
+  "nodata_pixels_inside_park": {
+    "B04": 0,
+    "B02": 0,
+    "B03": 0,
+    "B08": 0,
+    "SCL": 0
+  },
+  "spectral_DN_unchanged": true,
+  "geometry_sha256": "68e5befb9ed6258ffe394443d121adb3fa8f4319bb7c782eb259ffb22110d261"
+}

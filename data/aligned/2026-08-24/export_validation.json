@@ -1,0 +1,264 @@
+{
+  "status": "passed",
+  "files_checked": 36,
+  "parks": [
+    {
+      "id": "kr_chistyakov",
+      "date": "2026-08-24",
+      "crs": "EPSG:32637",
+      "geotransform": [
+        498890.0,
+        10.0,
+        0.0,
+        4989830.0,
+        0.0,
+        -10.0
+      ],
+      "width": 97,
+      "height": 82,
+      "park_pixels": 4625,
+      "pixel_centres_on_boundary": 9,
+      "files": {
+        "B02": {
+          "sha256": "97c9b6c17459904ae977314ab39912ea607ec9f7abe3218c4c0291f97ac61dd3",
+          "valid_inside": 4625
+        },
+        "B03": {
+          "sha256": "7e4ed30c9f831355d34887b47a3735336845447f352054118d25034d4afce87d",
+          "valid_inside": 4625
+        },
+        "B04": {
+          "sha256": "398b56a7fd3dba821cbf5c3616d9a0bc7353aaa7c0c0fc51eb382dd5a1aea235",
+          "valid_inside": 4625
+        },
+        "B08": {
+          "sha256": "2bfdf3d4293115ab535484067a443182ed1e374480e7593d7e33eaa7f36252f2",
+          "valid_inside": 4625
+        },
+        "SCL": {
+          "sha256": "425e3ff0be4cf808980b562de6010a0c3d752e4e674e6e18ab960c6a717cc68d",
+          "valid_inside": 4625
+        },
+        "park": {
+          "sha256": "cefc7d1533bbbf0d39f83abf0f699c71226856e371adea6641ffd424af4efe65",
+          "valid_inside": 4625
+        }
+      }
+    },
+    {
+      "id": "kr_krasnodar",
+      "date": "2026-08-24",
+      "crs": "EPSG:32637",
+      "geotransform": [
+        502140.0,
+        10.0,
+        0.0,
+        4988580.0,
+        0.0,
+        -10.0
+      ],
+      "width": 126,
+      "height": 134,
+      "park_pixels": 6459,
+      "pixel_centres_on_boundary": 13,
+      "files": {
+        "B02": {
+          "sha256": "62405ea5a19ebf4cc165aed48f012deadefb2a50a0638f24d087eb3ff4ee5936",
+          "valid_inside": 6459
+        },
+        "B03": {
+          "sha256": "3b0d412ec1fc470dccc0b1977f617b9f7ae118c70b96a5c0ca9cace277be43e2",
+          "valid_inside": 6459
+        },
+        "B04": {
+          "sha256": "1156c4374b2b2e0aedcd04852f69a376d21bf58d099b169a56b4b08485839d13",
+          "valid_inside": 6459
+        },
+        "B08": {
+          "sha256": "e51d8083d0bcc52b7c328f54f8cf3f9bde5467e68ba2ac97914ef909c5da30c3",
+          "valid_inside": 6459
+        },
+        "SCL": {
+          "sha256": "92dd1b66a3e33a0ea1c44cbca5ac924895cf722ec6d39ed45abab3220ae2cda0",
+          "valid_inside": 6459
+        },
+        "park": {
+          "sha256": "6b73d0bd81cb1ad5f02f63a9785cee62fa5c2fecad6621b6cee49e7b9880d243",
+          "valid_inside": 6459
+        }
+      }
+    },
+    {
+      "id": "kr_sun",
+      "date": "2026-08-24",
+      "crs": "EPSG:32637",
+      "geotransform": [
+        503900.0,
+        10.0,
+        0.0,
+        4984210.0,
+        0.0,
+        -10.0
+      ],
+      "width": 71,
+      "height": 104,
+      "park_pixels": 3970,
+      "pixel_centres_on_boundary": 2,
+      "files": {
+        "B02": {
+          "sha256": "a3cc8bc07b35ff1d7f11f6ebc48a1c1ca86d0fc47995307d043ff7b79d0de555",
+          "valid_inside": 3970
+        },
+        "B03": {
+          "sha256": "b2df189470cf68bb00c2aaecde209deece0e0e6538a837e5fa13ae5597c17cec",
+          "valid_inside": 3970
+        },
+        "B04": {
+          "sha256": "0068bef51ead8cadaff23225409c83230f3e3b147ba7f9abc8c1b6af14fcc67f",
+          "valid_inside": 3970
+        },
+        "B08": {
+          "sha256": "d1960d8ed98e506d83708f91a005f72bf2d8e69bb55a254b0f908e2f61f44a52",
+          "valid_inside": 3970
+        },
+        "SCL": {
+          "sha256": "fdaa9326086168945974308a7c149b8d751c5a3f2b7666646c0e98cbee771cbc",
+          "valid_inside": 3970
+        },
+        "park": {
+          "sha256": "42efb8216fd8ed8a62432e7d8c1134eda9a18be99cb7ee021fb101f3781ed1fb",
+          "valid_inside": 3970
+        }
+      }
+    },
+    {
+      "id": "ros_druzhba",
+      "date": "2026-08-24",
+      "crs": "EPSG:32637",
+      "geotransform": [
+        553290.0,
+        10.0,
+        0.0,
+        5236590.0,
+        0.0,
+        -10.0
+      ],
+      "width": 131,
+      "height": 44,
+      "park_pixels": 1429,
+      "pixel_centres_on_boundary": 4,
+      "files": {
+        "B02": {
+          "sha256": "3e49fab7eb0fe6cc32f18d4d73e8daeae69bf6de02b6647cb8d67c6479061526",
+          "valid_inside": 1429
+        },
+        "B03": {
+          "sha256": "1a9b92cc1073e6afc11b5f815e1beb80b884faee53197181089d590fddc99372",
+          "valid_inside": 1429
+        },
+        "B04": {
+          "sha256": "c27b6bcd1c6f269ded9d4b1bc1950ca29fd941fe3beac641b47487b4c96d3518",
+          "valid_inside": 1429
+        },
+        "B08": {
+          "sha256": "c43e14957197a51b0fedea58ef92afd371fd069a8149a2e59bbb7dd1a3473644",
+          "valid_inside": 1429
+        },
+        "SCL": {
+          "sha256": "fd30f52736e27fb6b410e69d6765bc05685a39c11f5c01eab603d0691c9d76a3",
+          "valid_inside": 1429
+        },
+        "park": {
+          "sha256": "c8b83716ea6f6c1e337f89e86dda42709c98d260973e19eaee2c32edfc73de29",
+          "valid_inside": 1429
+        }
+      }
+    },
+    {
+      "id": "ros_ostrovsky",
+      "date": "2026-08-24",
+      "crs": "EPSG:32637",
+      "geotransform": [
+        556900.0,
+        10.0,
+        0.0,
+        5233280.0,
+        0.0,
+        -10.0
+      ],
+      "width": 100,
+      "height": 117,
+      "park_pixels": 6131,
+      "pixel_centres_on_boundary": 3,
+      "files": {
+        "B02": {
+          "sha256": "43b7393dccd04353b3e71e27964e75b6d93cac369d978d2b510872f4188c907f",
+          "valid_inside": 6131
+        },
+        "B03": {
+          "sha256": "d224c8de8f5f16afe3362f52099240ca06d061d86b51f48c1e1884fece879689",
+          "valid_inside": 6131
+        },
+        "B04": {
+          "sha256": "036438883d18858351d281dc89d54fa23075efbc6ba4cbfb19d70e48c90514d2",
+          "valid_inside": 6131
+        },
+        "B08": {
+          "sha256": "1d4d0286fb815cdab17964c8de8209f7ff895290e5d2851da0c62d9378c97bfe",
+          "valid_inside": 6131
+        },
+        "SCL": {
+          "sha256": "55c2bbd81ab3e2d15ddc0bcf01ec46455a66c0c198acb825b9f82e75b08f6d5e",
+          "valid_inside": 6131
+        },
+        "park": {
+          "sha256": "f67c28235d3acec0a107fd58aa1665cde106b74969d942c614a8260773ce0a8d",
+          "valid_inside": 6131
+        }
+      }
+    },
+    {
+      "id": "ros_revolution",
+      "date": "2026-08-24",
+      "crs": "EPSG:32637",
+      "geotransform": [
+        556110.0,
+        10.0,
+        0.0,
+        5231240.0,
+        0.0,
+        -10.0
+      ],
+      "width": 60,
+      "height": 52,
+      "park_pixels": 1964,
+      "pixel_centres_on_boundary": 1,
+      "files": {
+        "B02": {
+          "sha256": "d6fe00c95af890d8329f333e9888dc0c3bd5f1427b24dc2b8d1418a916a8cb83",
+          "valid_inside": 1964
+        },
+        "B03": {
+          "sha256": "5d2da828ec23536ec7e43826bb1a93822ac049b31b463b47307d4f0d618df68e",
+          "valid_inside": 1964
+        },
+        "B04": {
+          "sha256": "4bf3f1733c3021724ad72896403629dd29fb84ac24ae604df1527dcf4c7af42a",
+          "valid_inside": 1964
+        },
+        "B08": {
+          "sha256": "4119a61936e592ea05081cec574870f8c3abbaf4defd76f30e6e6c1ee1f64583",
+          "valid_inside": 1964
+        },
+        "SCL": {
+          "sha256": "5201d926bfa08bc4ca6f8f835b7b19820d73b5f059011868b9d18df3bbfc96a0",
+          "valid_inside": 1964
+        },
+        "park": {
+          "sha256": "76fd7893bca4ce466548da232dc51726aa9dd4c167ff7bc15054f49363ba38dc",
+          "valid_inside": 1964
+        }
+      }
+    }
+  ]
+}

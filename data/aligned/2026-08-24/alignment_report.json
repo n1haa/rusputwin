@@ -1,0 +1,527 @@
+{
+  "date_created": "2026-12-17",
+  "acquisition_date": "2026-08-24",
+  "gdal_version": "3.13.4",
+  "reference_band": "B04",
+  "buffer_m": 250,
+  "mosaic_required": false,
+  "mosaic_decision": "Each current park plus 250 m buffer is fully covered by one tile of the same acquisition. Distant city tiles are not joined.",
+  "scl_resampling": "nearest",
+  "spectral_calibration_applied": false,
+  "scenes": [
+    {
+      "scene_id": "S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110",
+      "tile": "37TDK",
+      "acquisition_date": "2026-08-24",
+      "crs": "EPSG:32637",
+      "origin_xy": [
+        399960.0,
+        5000040.0
+      ],
+      "pixel_size_xy": [
+        10.0,
+        -10.0
+      ],
+      "rotation_xy": [
+        0.0,
+        0.0
+      ],
+      "width": 10980,
+      "height": 10980,
+      "bands": {
+        "B04": {
+          "source": "data/raw/S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110/kr_chistyakov__kr_sun__kr_krasnodar_B04_10m.jp2",
+          "source_sha256": "9ece0a994a0778eea6510ec3e61a59bff64bd247015a3e0c74ab10ca765f9ecd",
+          "source_unchanged": true,
+          "source_geotransform": [
+            399960.0,
+            10.0,
+            0.0,
+            5000040.0,
+            0.0,
+            -10.0
+          ],
+          "output": "data/aligned/2026-08-24/37TDK/B04.vrt",
+          "operation": "identity; no interpolation",
+          "grid_exactly_equals_B04": true
+        },
+        "B02": {
+          "source": "data/raw/S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110/kr_chistyakov__kr_sun__kr_krasnodar_B02_10m.jp2",
+          "source_sha256": "909249525d6bccbc51c2ef48fd8129f4ddab6e40e6cc4697f0b6d61c7b5baa63",
+          "source_unchanged": true,
+          "source_geotransform": [
+            399960.0,
+            10.0,
+            0.0,
+            5000040.0,
+            0.0,
+            -10.0
+          ],
+          "output": "data/aligned/2026-08-24/37TDK/B02.vrt",
+          "operation": "identity; no interpolation",
+          "grid_exactly_equals_B04": true
+        },
+        "B03": {
+          "source": "data/raw/S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110/kr_chistyakov__kr_sun__kr_krasnodar_B03_10m.jp2",
+          "source_sha256": "e65bd7d69d07f87a368baa83560b04b99cbbfc8e4b23fde831625232bd5ae824",
+          "source_unchanged": true,
+          "source_geotransform": [
+            399960.0,
+            10.0,
+            0.0,
+            5000040.0,
+            0.0,
+            -10.0
+          ],
+          "output": "data/aligned/2026-08-24/37TDK/B03.vrt",
+          "operation": "identity; no interpolation",
+          "grid_exactly_equals_B04": true
+        },
+        "B08": {
+          "source": "data/raw/S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110/kr_chistyakov__kr_sun__kr_krasnodar_B08_10m.jp2",
+          "source_sha256": "30d1ad77ec6b601f2d9c5ebf08cbb985ba5c3f9adc709cfab8a2bf443fe9b28a",
+          "source_unchanged": true,
+          "source_geotransform": [
+            399960.0,
+            10.0,
+            0.0,
+            5000040.0,
+            0.0,
+            -10.0
+          ],
+          "output": "data/aligned/2026-08-24/37TDK/B08.vrt",
+          "operation": "identity; no interpolation",
+          "grid_exactly_equals_B04": true
+        },
+        "SCL": {
+          "source": "data/raw/S2A_MSIL2A_20260824T082021_N0512_R121_T37TDK_20260824T134110/kr_chistyakov__kr_sun__kr_krasnodar_SCL_20m.jp2",
+          "source_sha256": "7fa4dab03a80c77f3ad5bc848c51ac5ffdc32b474b75d4230c6af1aea02f25cd",
+          "source_unchanged": true,
+          "source_geotransform": [
+            399960.0,
+            20.0,
+            0.0,
+            5000040.0,
+            0.0,
+            -20.0
+          ],
+          "output": "data/aligned/2026-08-24/37TDK/SCL.vrt",
+          "operation": "nearest",
+          "grid_exactly_equals_B04": true
+        }
+      },
+      "scl_full_grid_nearest_verified": true,
+      "scl_classes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "scl_new_classes_created": false
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20260824T082021_N0512_R121_T37TEN_20260824T134110",
+      "tile": "37TEN",
+      "acquisition_date": "2026-08-24",
+      "crs": "EPSG:32637",
+      "origin_xy": [
+        499980.0,
+        5300040.0
+      ],
+      "pixel_size_xy": [
+        10.0,
+        -10.0
+      ],
+      "rotation_xy": [
+        0.0,
+        0.0
+      ],
+      "width": 10980,
+      "height": 10980,
+      "bands": {
+        "B04": {
+          "source": "data/raw/S2A_MSIL2A_20260824T082021_N0512_R121_T37TEN_20260824T134110/ros_ostrovsky__ros_revolution__ros_druzhba_B04_10m.jp2",
+          "source_sha256": "ddd64d8e006e2cb27e9089fca200c52be1afad487769adee631f810a1ee88911",
+          "source_unchanged": true,
+          "source_geotransform": [
+            499980.0,
+            10.0,
+            0.0,
+            5300040.0,
+            0.0,
+            -10.0
+          ],
+          "output": "data/aligned/2026-08-24/37TEN/B04.vrt",
+          "operation": "identity; no interpolation",
+          "grid_exactly_equals_B04": true
+        },
+        "B02": {
+          "source": "data/raw/S2A_MSIL2A_20260824T082021_N0512_R121_T37TEN_20260824T134110/ros_ostrovsky__ros_revolution__ros_druzhba_B02_10m.jp2",
+          "source_sha256": "3f0a8360144e11b70d326d2ed857ef5111dc84d8e88eda1ae6d528cf4dc5baec",
+          "source_unchanged": true,
+          "source_geotransform": [
+            499980.0,
+            10.0,
+            0.0,
+            5300040.0,
+            0.0,
+            -10.0
+          ],
+          "output": "data/aligned/2026-08-24/37TEN/B02.vrt",
+          "operation": "identity; no interpolation",
+          "grid_exactly_equals_B04": true
+        },
+        "B03": {
+          "source": "data/raw/S2A_MSIL2A_20260824T082021_N0512_R121_T37TEN_20260824T134110/ros_ostrovsky__ros_revolution__ros_druzhba_B03_10m.jp2",
+          "source_sha256": "cca2b01fefe1b63f4504c17c4f8cf57a1f9ae3340a7e3de219aa25da08bdffaf",
+          "source_unchanged": true,
+          "source_geotransform": [
+            499980.0,
+            10.0,
+            0.0,
+            5300040.0,
+            0.0,
+            -10.0
+          ],
+          "output": "data/aligned/2026-08-24/37TEN/B03.vrt",
+          "operation": "identity; no interpolation",
+          "grid_exactly_equals_B04": true
+        },
+        "B08": {
+          "source": "data/raw/S2A_MSIL2A_20260824T082021_N0512_R121_T37TEN_20260824T134110/ros_ostrovsky__ros_revolution__ros_druzhba_B08_10m.jp2",
+          "source_sha256": "29b9b9a4593950949d7167eaec70b5b7b09e7f92293feb4343373b390dc98c08",
+          "source_unchanged": true,
+          "source_geotransform": [
+            499980.0,
+            10.0,
+            0.0,
+            5300040.0,
+            0.0,
+            -10.0
+          ],
+          "output": "data/aligned/2026-08-24/37TEN/B08.vrt",
+          "operation": "identity; no interpolation",
+          "grid_exactly_equals_B04": true
+        },
+        "SCL": {
+          "source": "data/raw/S2A_MSIL2A_20260824T082021_N0512_R121_T37TEN_20260824T134110/ros_ostrovsky__ros_revolution__ros_druzhba_SCL_20m.jp2",
+          "source_sha256": "dcce2088e2465334af17782c3334805baf1c51219f726b85c0b2c528b166f84a",
+          "source_unchanged": true,
+          "source_geotransform": [
+            499980.0,
+            20.0,
+            0.0,
+            5300040.0,
+            0.0,
+            -20.0
+          ],
+          "output": "data/aligned/2026-08-24/37TEN/SCL.vrt",
+          "operation": "nearest",
+          "grid_exactly_equals_B04": true
+        }
+      },
+      "scl_full_grid_nearest_verified": true,
+      "scl_classes": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "scl_new_classes_created": false
+    }
+  ],
+  "parks": [
+    {
+      "id": "kr_chistyakov",
+      "tile": "37TDK",
+      "date": "2026-08-24",
+      "directory": "data/aligned/2026-08-24/parks/kr_chistyakov",
+      "reference_window_col_row_width_height": [
+        9868,
+        996,
+        147,
+        132
+      ],
+      "origin_xy": [
+        498640.0,
+        4990080.0
+      ],
+      "pixel_size_xy": [
+        10,
+        -10
+      ],
+      "geotransform": [
+        498640.0,
+        10,
+        0,
+        4990080.0,
+        0,
+        -10
+      ],
+      "width": 147,
+      "height": 132,
+      "all_five_grids_identical": true,
+      "integer_offset_from_native_B04": [
+        9868,
+        996
+      ],
+      "buffer_covered": true,
+      "park_pixels": 4626,
+      "nodata_pixels_inside_park": {
+        "B04": 0,
+        "B02": 0,
+        "B03": 0,
+        "B08": 0,
+        "SCL": 0
+      },
+      "spectral_DN_unchanged": true,
+      "geometry_sha256": "6510667ace7f726ecae3b2b33cf3eebbd6f874a52a14963568b841d3cdeabbd6"
+    },
+    {
+      "id": "kr_sun",
+      "tile": "37TDK",
+      "date": "2026-08-24",
+      "directory": "data/aligned/2026-08-24/parks/kr_sun",
+      "reference_window_col_row_width_height": [
+        10369,
+        1558,
+        121,
+        154
+      ],
+      "origin_xy": [
+        503650.0,
+        4984460.0
+      ],
+      "pixel_size_xy": [
+        10,
+        -10
+      ],
+      "geotransform": [
+        503650.0,
+        10,
+        0,
+        4984460.0,
+        0,
+        -10
+      ],
+      "width": 121,
+      "height": 154,
+      "all_five_grids_identical": true,
+      "integer_offset_from_native_B04": [
+        10369,
+        1558
+      ],
+      "buffer_covered": true,
+      "park_pixels": 3971,
+      "nodata_pixels_inside_park": {
+        "B04": 0,
+        "B02": 0,
+        "B03": 0,
+        "B08": 0,
+        "SCL": 0
+      },
+      "spectral_DN_unchanged": true,
+      "geometry_sha256": "1a30283b146203964d0fc4dd569d535630a1402e9fc916f2f7cd5fd5c543a85a"
+    },
+    {
+      "id": "kr_krasnodar",
+      "tile": "37TDK",
+      "date": "2026-08-24",
+      "directory": "data/aligned/2026-08-24/parks/kr_krasnodar",
+      "reference_window_col_row_width_height": [
+        10193,
+        1121,
+        176,
+        184
+      ],
+      "origin_xy": [
+        501890.0,
+        4988830.0
+      ],
+      "pixel_size_xy": [
+        10,
+        -10
+      ],
+      "geotransform": [
+        501890.0,
+        10,
+        0,
+        4988830.0,
+        0,
+        -10
+      ],
+      "width": 176,
+      "height": 184,
+      "all_five_grids_identical": true,
+      "integer_offset_from_native_B04": [
+        10193,
+        1121
+      ],
+      "buffer_covered": true,
+      "park_pixels": 6460,
+      "nodata_pixels_inside_park": {
+        "B04": 0,
+        "B02": 0,
+        "B03": 0,
+        "B08": 0,
+        "SCL": 0
+      },
+      "spectral_DN_unchanged": true,
+      "geometry_sha256": "4ec3c50bbc322f94d0ffae7d37251e153c3f33a78ba99ec04c98021f93bcc5c8"
+    },
+    {
+      "id": "ros_ostrovsky",
+      "tile": "37TEN",
+      "date": "2026-08-24",
+      "directory": "data/aligned/2026-08-24/parks/ros_ostrovsky",
+      "reference_window_col_row_width_height": [
+        5667,
+        6651,
+        150,
+        167
+      ],
+      "origin_xy": [
+        556650.0,
+        5233530.0
+      ],
+      "pixel_size_xy": [
+        10,
+        -10
+      ],
+      "geotransform": [
+        556650.0,
+        10,
+        0,
+        5233530.0,
+        0,
+        -10
+      ],
+      "width": 150,
+      "height": 167,
+      "all_five_grids_identical": true,
+      "integer_offset_from_native_B04": [
+        5667,
+        6651
+      ],
+      "buffer_covered": true,
+      "park_pixels": 6132,
+      "nodata_pixels_inside_park": {
+        "B04": 0,
+        "B02": 0,
+        "B03": 0,
+        "B08": 0,
+        "SCL": 0
+      },
+      "spectral_DN_unchanged": true,
+      "geometry_sha256": "5a473f5079cf4be65af7962054fa5ed8170a0c3775039342b251a995d453fee7"
+    },
+    {
+      "id": "ros_revolution",
+      "tile": "37TEN",
+      "date": "2026-08-24",
+      "directory": "data/aligned/2026-08-24/parks/ros_revolution",
+      "reference_window_col_row_width_height": [
+        5588,
+        6855,
+        110,
+        102
+      ],
+      "origin_xy": [
+        555860.0,
+        5231490.0
+      ],
+      "pixel_size_xy": [
+        10,
+        -10
+      ],
+      "geotransform": [
+        555860.0,
+        10,
+        0,
+        5231490.0,
+        0,
+        -10
+      ],
+      "width": 110,
+      "height": 102,
+      "all_five_grids_identical": true,
+      "integer_offset_from_native_B04": [
+        5588,
+        6855
+      ],
+      "buffer_covered": true,
+      "park_pixels": 1964,
+      "nodata_pixels_inside_park": {
+        "B04": 0,
+        "B02": 0,
+        "B03": 0,
+        "B08": 0,
+        "SCL": 0
+      },
+      "spectral_DN_unchanged": true,
+      "geometry_sha256": "68e5befb9ed6258ffe394443d121adb3fa8f4319bb7c782eb259ffb22110d261"
+    },
+    {
+      "id": "ros_druzhba",
+      "tile": "37TEN",
+      "date": "2026-08-24",
+      "directory": "data/aligned/2026-08-24/parks/ros_druzhba",
+      "reference_window_col_row_width_height": [
+        5306,
+        6320,
+        181,
+        94
+      ],
+      "origin_xy": [
+        553040.0,
+        5236840.0
+      ],
+      "pixel_size_xy": [
+        10,
+        -10
+      ],
+      "geotransform": [
+        553040.0,
+        10,
+        0,
+        5236840.0,
+        0,
+        -10
+      ],
+      "width": 181,
+      "height": 94,
+      "all_five_grids_identical": true,
+      "integer_offset_from_native_B04": [
+        5306,
+        6320
+      ],
+      "buffer_covered": true,
+      "park_pixels": 1430,
+      "nodata_pixels_inside_park": {
+        "B04": 0,
+        "B02": 0,
+        "B03": 0,
+        "B08": 0,
+        "SCL": 0
+      },
+      "spectral_DN_unchanged": true,
+      "geometry_sha256": "2a9ab29595a87bde0ab95505bea39d682e61ffa416b5596e57695ccf2b30ceab"
+    }
+  ],
+  "status": "passed",
+  "independent_validation": {
+    "rasterio_grid_comparisons": 30,
+    "scl_park_values_match_manual_pixel_center_mapping": true,
+    "vrt_sources_relative_and_exist": true,
+    "passed": true
+  }
+}
