@@ -19,6 +19,8 @@ htmlcov/
 *.log
 *.tmp
 *.swp
+*.gpkg-shm
+*.gpkg-wal
 *~
 
 # ОС и локальные настройки редакторов
@@ -49,6 +51,7 @@ Desktop.ini
 /data/boundaries/**
 /data/metadata/**
 /data/annotations/**
+/data/qgis/**
 /data/datasets/**
 /models/**
 /results/masks/**

@@ -1,0 +1,46 @@
+{
+  "id": "kr_sun",
+  "tile": "37TDK",
+  "date": "2026-08-24",
+  "directory": "data/aligned/2026-08-24/parks/kr_sun",
+  "reference_window_col_row_width_height": [
+    10369,
+    1558,
+    121,
+    154
+  ],
+  "origin_xy": [
+    503650.0,
+    4984460.0
+  ],
+  "pixel_size_xy": [
+    10,
+    -10
+  ],
+  "geotransform": [
+    503650.0,
+    10,
+    0,
+    4984460.0,
+    0,
+    -10
+  ],
+  "width": 121,
+  "height": 154,
+  "all_five_grids_identical": true,
+  "integer_offset_from_native_B04": [
+    10369,
+    1558
+  ],
+  "buffer_covered": true,
+  "park_pixels": 3971,
+  "nodata_pixels_inside_park": {
+    "B04": 0,
+    "B02": 0,
+    "B03": 0,
+    "B08": 0,
+    "SCL": 0
+  },
+  "spectral_DN_unchanged": true,
+  "geometry_sha256": "1a30283b146203964d0fc4dd569d535630a1402e9fc916f2f7cd5fd5c543a85a"
+}

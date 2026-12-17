@@ -1,0 +1,46 @@
+{
+  "id": "ros_druzhba",
+  "tile": "37TEN",
+  "date": "2026-08-24",
+  "directory": "data/aligned/2026-08-24/parks/ros_druzhba",
+  "reference_window_col_row_width_height": [
+    5306,
+    6320,
+    181,
+    94
+  ],
+  "origin_xy": [
+    553040.0,
+    5236840.0
+  ],
+  "pixel_size_xy": [
+    10,
+    -10
+  ],
+  "geotransform": [
+    553040.0,
+    10,
+    0,
+    5236840.0,
+    0,
+    -10
+  ],
+  "width": 181,
+  "height": 94,
+  "all_five_grids_identical": true,
+  "integer_offset_from_native_B04": [
+    5306,
+    6320
+  ],
+  "buffer_covered": true,
+  "park_pixels": 1430,
+  "nodata_pixels_inside_park": {
+    "B04": 0,
+    "B02": 0,
+    "B03": 0,
+    "B08": 0,
+    "SCL": 0
+  },
+  "spectral_DN_unchanged": true,
+  "geometry_sha256": "2a9ab29595a87bde0ab95505bea39d682e61ffa416b5596e57695ccf2b30ceab"
+}

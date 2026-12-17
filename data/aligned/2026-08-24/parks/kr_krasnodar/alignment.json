@@ -1,0 +1,46 @@
+{
+  "id": "kr_krasnodar",
+  "tile": "37TDK",
+  "date": "2026-08-24",
+  "directory": "data/aligned/2026-08-24/parks/kr_krasnodar",
+  "reference_window_col_row_width_height": [
+    10193,
+    1121,
+    176,
+    184
+  ],
+  "origin_xy": [
+    501890.0,
+    4988830.0
+  ],
+  "pixel_size_xy": [
+    10,
+    -10
+  ],
+  "geotransform": [
+    501890.0,
+    10,
+    0,
+    4988830.0,
+    0,
+    -10
+  ],
+  "width": 176,
+  "height": 184,
+  "all_five_grids_identical": true,
+  "integer_offset_from_native_B04": [
+    10193,
+    1121
+  ],
+  "buffer_covered": true,
+  "park_pixels": 6460,
+  "nodata_pixels_inside_park": {
+    "B04": 0,
+    "B02": 0,
+    "B03": 0,
+    "B08": 0,
+    "SCL": 0
+  },
+  "spectral_DN_unchanged": true,
+  "geometry_sha256": "4ec3c50bbc322f94d0ffae7d37251e153c3f33a78ba99ec04c98021f93bcc5c8"
+}

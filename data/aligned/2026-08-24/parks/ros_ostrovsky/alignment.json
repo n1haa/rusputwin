@@ -1,0 +1,46 @@
+{
+  "id": "ros_ostrovsky",
+  "tile": "37TEN",
+  "date": "2026-08-24",
+  "directory": "data/aligned/2026-08-24/parks/ros_ostrovsky",
+  "reference_window_col_row_width_height": [
+    5667,
+    6651,
+    150,
+    167
+  ],
+  "origin_xy": [
+    556650.0,
+    5233530.0
+  ],
+  "pixel_size_xy": [
+    10,
+    -10
+  ],
+  "geotransform": [
+    556650.0,
+    10,
+    0,
+    5233530.0,
+    0,
+    -10
+  ],
+  "width": 150,
+  "height": 167,
+  "all_five_grids_identical": true,
+  "integer_offset_from_native_B04": [
+    5667,
+    6651
+  ],
+  "buffer_covered": true,
+  "park_pixels": 6132,
+  "nodata_pixels_inside_park": {
+    "B04": 0,
+    "B02": 0,
+    "B03": 0,
+    "B08": 0,
+    "SCL": 0
+  },
+  "spectral_DN_unchanged": true,
+  "geometry_sha256": "5a473f5079cf4be65af7962054fa5ed8170a0c3775039342b251a995d453fee7"
+}
