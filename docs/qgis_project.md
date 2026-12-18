@@ -1,8 +1,8 @@
 # Проект parks.qgz
 
-## Приёмка экспорта в ветке alfa
+## Приёмка экспорта шести парков
 
-В ветку включены обрезанные GeoTIFF для шести парков и метаданные радиометрии. Для восстановления окон использованы оригинальные продукты Sentinel-2 L2A от 24.08.2026, тайлы 37TDK и 37TEN. SHA-256 десяти JP2 и двух XML совпали с манифестами в `configs/scenes/`. [Сцена 37TDK](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_37TDK_20260824_0_L2A) · [Сцена 37TEN](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_37TEN_20260824_0_L2A)
+В репозиторий включены обрезанные GeoTIFF для шести парков и метаданные радиометрии. Для восстановления окон использованы оригинальные продукты Sentinel-2 L2A от 24.08.2026, тайлы 37TDK и 37TEN. SHA-256 десяти JP2 и двух XML совпали с манифестами в `configs/scenes/`. [Сцена 37TDK](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_37TDK_20260824_0_L2A) · [Сцена 37TEN](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_37TEN_20260824_0_L2A)
 
 ```sh
 python scripts/verify_qgis_export.py --report data/aligned/2026-08-24/export_validation.json

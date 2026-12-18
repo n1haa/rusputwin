@@ -21,6 +21,8 @@ htmlcov/
 *.swp
 *.gpkg-shm
 *.gpkg-wal
+*.tif.aux.xml
+*.tif.ovr
 *~
 
 # ОС и локальные настройки редакторов
@@ -57,6 +59,8 @@ Desktop.ini
 /results/masks/**
 /results/figures/**
 /results/tables/**
+/results/threshold_check/
+/data/backups/*
 
 # Минимальные тестовые данные и маркеры пустых каталогов
 !/data/samples/**/
@@ -74,6 +78,22 @@ Desktop.ini
 !/results/figures/preprocessing/
 /results/figures/preprocessing/*
 !/results/figures/preprocessing/demo_pipeline.png
+
+# Опубликованные входы шести парков и метаданные сцен
+!/data/processed/kr_*/
+!/data/processed/ros_*/
+!/data/processed/*/B0[2348].tif
+!/data/processed/*/SCL.tif
+!/data/processed/*/park.tif
+!/data/processed/*/RGB.vrt
+!/data/raw/S2A_MSIL2A_20260824T*/
+!/data/raw/S2A_MSIL2A_20260824T*/MTD_MSIL2A.xml
+
+# Архивные точки восстановления, указанные в отчётах QGIS
+!/data/backups/parks_before_krasnodar_trace_20261216.gpkg
+!/data/backups/parks_before_krasnodar_trace_20261216.qgz
+!/data/backups/parks_before_rostov_trace_20261216.gpkg
+!/data/backups/parks_before_rostov_trace_20261216.qgz
 
 # Изолированные пользовательские анализы API
 /data/user_analyses/
