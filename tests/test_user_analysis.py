@@ -83,7 +83,7 @@ def test_whole_image_without_scl(tmp_path):
     UUID(result.id)
     folder = tmp_path / result.id
     assert {p.name for p in folder.iterdir()} == {"result.json", "ndvi.png", "mask.png", "ndvi.npz"}
-    assert json.loads((folder / "result.json").read_text()) == asdict(result)
+    assert json.loads((folder / "result.json").read_text(encoding="utf-8")) == asdict(result)
     with Image.open(folder / "mask.png") as image:
         assert image.mode == "RGBA" and image.size == (2, 2)
         assert image.getpixel((0, 0)) == (39, 131, 79, 255)

@@ -114,7 +114,9 @@ def test_six_parks_pipeline_with_nested_inputs_and_rollback(tmp_path):
     previous = (output.read_bytes(), primary.read_bytes())
     compared = _run(tmp_path, "--compare-thresholds")
     assert compared.returncode == 0, compared.stderr
-    with (tmp_path / "results/threshold_check/thresholds.csv").open(newline="") as handle:
+    with (tmp_path / "results/threshold_check/thresholds.csv").open(
+        encoding="utf-8", newline=""
+    ) as handle:
         rows = list(csv.DictReader(handle))
     assert len(rows) == 18
     assert [int(row["green_pixels"]) for row in rows[:3]] == [3, 2, 2]
